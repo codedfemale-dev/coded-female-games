@@ -1,5 +1,6 @@
 // Existing games keep their own engines and styles in their directories.
 export const legacyGames = {
+ 'project-floor': {title:'The Project Floor',mode:'multi-agent learning',icon:'people',short:'Become the CEO of an AI programme. Delegate to department leads, watch their huddles, challenge their reports and send the team back with a better brief.',facts:'6 CEO briefs · Isometric office · Scripted agents'},
  'release-manager': {title:'Release Manager: Ship Happens', mode:'management arcade', icon:'people', short:'Hire a developer team, defend your roadmap and survive six chaotic releases. Your choices follow you into the next launch.', facts:'6 releases · MoSCoW & RICE · Offline play'},
  'product-quest': {title:'Product Quest', mode:'retro RPG', icon:'people', short:'Pitch a humble spoon to seven MEGACORP stakeholders in a pixel-art adventure. Read the room and protect your energy.', facts:'7 bosses · Strategic dialogue · Corporate satire'},
  'spot-the-scam': {title:'Spot the Scam', mode:'judgement', icon:'design', short:'Open emails, texts and app notifications. Check contacts, send practice replies and investigate a three-message inbox.', facts:'Mail, texts & apps · 30 cases · Save & resume'},

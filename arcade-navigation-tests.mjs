@@ -9,7 +9,7 @@ import {withArcadeReturn,navigationVersion} from './arcade-navigation.mjs';
 
 test('every catalogue game has a static return link outside the changing game content',async()=>{
   const slugs=[...Object.keys(games),...Object.keys(legacyGames)];
-  assert.equal(new Set(slugs).size,16);
+  assert.equal(new Set(slugs).size,17);
   for(const slug of slugs){
     const html=await readFile(new URL(`${gamePath(slug)}/index.html`,import.meta.url),'utf8');
     assert.equal((html.match(/data-arcade-return\b/g)||[]).length,1,slug);

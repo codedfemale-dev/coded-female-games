@@ -1,11 +1,12 @@
 # Coded Female learning games
 
-Sixteen browser games together in one repository, including six shared-engine learning games, seven earlier Coded Female games, Product Quest and Release Manager. All content uses fictional organisations and curated feedback. No live AI service or accounts are needed.
+Seventeen browser games together in one repository, including shared-engine learning challenges, standalone games and The Project Floor’s AI programme simulation. All content uses fictional organisations and curated feedback. No live AI service or accounts are needed.
 
 Play the collection: https://codedfemale-dev.github.io/coded-female-games/
 
 | Game | What you practise | Play |
 | --- | --- | --- |
+| The Project Floor | Multi-agent roles, context, handoffs, CEO questions, revisions and human approval in an AI programme | [Play](https://codedfemale-dev.github.io/coded-female-games/project-floor/) |
 | Release Manager: Ship Happens | Team hiring, release planning, MoSCoW, RICE and consequences across six releases | [Play](https://codedfemale-dev.github.io/coded-female-games/release-manager/) |
 | Product Quest | Stakeholder pitches, trade-offs and resource management in a retro RPG | [Play](https://codedfemale-dev.github.io/coded-female-games/product-quest/) |
 | Access Lab | Labels, contrast, button names, focus order and error recovery | [Play](https://codedfemale-dev.github.io/coded-female-games/open-for-everyone/) |
@@ -36,11 +37,11 @@ node generate.mjs
 node --test tests.mjs learning-tests.mjs migration-tests.mjs */tests.cjs
 ```
 
-`generate.mjs` updates the collection and the six shared-engine introduction pages after metadata changes. `legacy-games.js` supplies the seven other catalogue entries; their implementations stay inside their respective folders. The follow-up exercises and their guidance links live in `learning.js`. The game content lives in `data.js`, the rules in `models.js`, and the interface in `game.js`. Keep the generated HTML tracked. Update asset version strings when publishing later changes to avoid mixing browser-cached versions.
+`generate.mjs` updates the collection and the six shared-engine introduction pages after metadata changes. `legacy-games.js` supplies the standalone catalogue entries; their implementations stay inside their respective folders. The follow-up exercises and their guidance links live in `learning.js`. The game content lives in `data.js`, the rules in `models.js`, and the interface in `game.js`. Keep the generated HTML tracked. Update asset version strings when publishing later changes to avoid mixing browser-cached versions.
 
 ## Publication
 
-GitHub Pages can deploy the root of the `main` branch. `.nojekyll` keeps it a plain static site. Each game is a separate directory with a direct play URL. All 16 games are stored in this repository and linked from the landing page. The seven earlier standalone repositories remain available so existing links keep working. Future collection updates should be made here. `MIGRATION.json` records the source commits used during consolidation.
+GitHub Pages can deploy the root of the `main` branch. `.nojekyll` keeps it a plain static site. Each game is a separate directory with a direct play URL. All 17 games are stored in this repository and linked from the landing page. The seven earlier standalone repositories remain available so existing links keep working. Future collection updates should be made here. `MIGRATION.json` records the source commits used during consolidation.
 
 ## Originality and guidance
 
@@ -191,3 +192,11 @@ Eight original repair cases cover total price, paid extras, decline wording, fal
 Repair choices, attempts and review selections can optionally be kept in session storage for the tab. Saving is off by default. Unticking the option or confirming a restart removes the checkpoint; malformed checkpoints are rejected. Reflections, transfer-exercise responses and shop details are never in the checkpoint. Notes can be read, copied or downloaded during play, including actual checked settings, attempts, review feedback, a reflection and a practical checklist. The existing working subscription and cancellation demo and worked example are retained. The shop survives a visit back to the cases, but clears on refresh.
 
 The eight cases are in `loopbox/studio-content.js`; progress, validation and text notes in `studio-model.js`; screen illustrations in `studio-preview.js`; scoped presentation in `studio.css`. Versioned imports keep the release together. No backend, analytics, accounts, external assets or new fonts are needed. Run the repository test command, which includes `loopbox/studio-tests.cjs`.
+
+## The Project Floor
+
+The standalone `project-floor/` game uses an isometric office to teach multi-agent collaboration. Players enter their own CEO name, company and goal, delegate six AI programme decisions, watch speech-bubble discussions and receive department reports. The CEO can question evidence, risks and alternatives, request up to three revision rounds, and review the changes before approving. Revisions replace the previous forecast and cost team capacity.
+
+Employee roles and messages are an authored, browser-local simulation. There are no model calls, API keys, analytics or live AI charges. The CEO profile is saved under `project-floor-ceo` in local storage on this device. Programme progress is held in memory. Downloaded planning briefs are generated locally. The learning lab links to official supporting guidance and includes reusable briefing examples.
+
+See [`project-floor/README.md`](project-floor/README.md) for the files and game checks.
