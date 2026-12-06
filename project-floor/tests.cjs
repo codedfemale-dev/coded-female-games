@@ -55,3 +55,14 @@ test('downloadable examples retain named roles, specialist inputs and decision b
  $('exampletopic').value='1';const coding=buildBrief();if(coding.roles[0].name!=='Barry'||coding.roles[1].name!=='Victor')throw Error('Coding brief assigned the wrong specialists');
  `,sandbox);
 });
+
+test('approval reveals the next brief after ordinary, revised and final decisions',()=>{
+ const {vm,sandbox}=loadSpecialistGame();vm.runInContext(`
+ const navigation=[];const heading={setAttribute:(n,v)=>navigation.push(['attribute',n,v]),focus:o=>navigation.push(['focus',o.preventScroll])};
+ document.querySelector=s=>s==='#decision h2'?heading:null;$('decision').scrollIntoView=o=>navigation.push(['scroll',o.block,o.behavior]);
+ function checkNavigation(){if(JSON.stringify(navigation)!==JSON.stringify([['attribute','tabindex','-1'],['focus',true],['scroll','start','instant']]))throw Error('New content not focused and revealed');navigation.length=0}
+ round=0;history=[];feedback=false;choose(0,7,0);const first=simulation.meeting;deliverReport(first);first.reviewExchange={};$('next').onclick();if(round!==0||navigation.length)throw Error('Question gate bypassed');delete first.reviewExchange;$('next').onclick();if(round!==1||!history[0].approved)throw Error('Approval did not advance');checkNavigation();
+ choose(0,1,0);deliverReport(simulation.meeting);$('revisionworkflow').value='Pilot one function with a measured baseline';$('revisionsources').value='Approved repository conventions and fixtures';$('revisionsuccess').value='Peer review passes; stop if quality drops';$('revisionfocus').value='risk';$('revisionnote').value='Keep the pilot bounded';if(!requestRevision())throw Error('Revision failed');navigation.length=0;deliverReport(simulation.meeting);$('next').onclick();if(round!==2)throw Error('Revised approval failed');checkNavigation();
+ returnHome();round=5;feedback=false;history=Array.from({length:5},(_,round)=>({round,choice:0,owner:7,mandate:0}));choose(0,7,0);deliverReport(simulation.meeting);$('next').onclick();if(round!==6||!$('decision').innerHTML.includes('CEO PROGRAMME REVIEW'))throw Error('Final review missing');checkNavigation();
+ `,sandbox);
+});
