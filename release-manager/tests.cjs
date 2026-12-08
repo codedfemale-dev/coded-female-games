@@ -25,10 +25,33 @@ test('offline shell installs every required file and stays scoped to this game',
  assert(added.some(u=>u.endsWith('/art.js')));assert(added.some(u=>u.endsWith('/assets/open-sans.ttf')));
  handlers.activate({waitUntil:p=>pending=p});await pending;assert.deepEqual(deleted,['cf-release-manager-obsolete']);
  let response;handlers.fetch({request:{method:'GET',url:'https://codedfemale-dev.github.io/coded-female-games/release-manager/',mode:'navigate'},respondWith:p=>response=p});assert((await response).cached.endsWith('/release-manager/'));
+ handlers.fetch({request:{method:'GET',url:'https://codedfemale-dev.github.io/coded-female-games/release-manager/customer-checkout.html?from=game',mode:'navigate'},respondWith:p=>response=p});assert((await response).cached.endsWith('/customer-checkout.html'));
  response=undefined;handlers.fetch({request:{method:'GET',url:'https://codedfemale-dev.github.io/coded-female-games/product-quest/',mode:'navigate'},respondWith:p=>response=p});assert.equal(response,undefined);
  handlers.fetch({request:{method:'GET',url:'https://codedfemale-dev.github.io/coded-female-games/release-manager/engine.js',mode:'cors'},respondWith:p=>response=p});assert((await response).cached.endsWith('/engine.js'));
  const manifest=JSON.parse(await fs.readFile(path.join(__dirname,'manifest.webmanifest'),'utf8'));assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');assert.equal(manifest.display,'standalone');
  for(const icon of manifest.icons){const buffer=await fs.readFile(path.join(__dirname,icon.src)),size=Number(icon.sizes.split('x')[0]);assert.equal(buffer.readUInt32BE(16),size);assert.equal(buffer.readUInt32BE(20),size);}
+});
+
+test('checkout confirms both builds and clears the brief confetti burst',()=>{
+ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+ const html=fs.readFileSync(path.join(__dirname,'customer-checkout.html'),'utf8');
+ const entry=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+ assert.match(entry,/href="\.\/customer-checkout\.html"/);
+ assert.match(html,/href="\.\/">Back to Release Manager/);
+ const el=()=>({children:[],clientHeight:410,style:{setProperty(){}},classList:{toggle(k,v){this[k]=v}},setAttribute(k,v){this[k]=v},append(child){child.parent=this;this.children.push(child)},remove(){this.parent.children=this.parent.children.filter(x=>x!==this)},querySelector(q){return q==='h2'?{focus(){}}:this.children.find(e=>'.'+e.className===q)},addEventListener(k,v){this[k]=v}});
+ const stage=el(),panel=el(),party=el(),status=el();
+ const choices=[...html.matchAll(/data-build="([^"]+)"/g)].map(([,build])=>Object.assign(el(),{dataset:{build},firstChild:{textContent:build}}));
+ assert.deepEqual(choices.map(x=>x.dataset.build),['fixed','both']);
+ const document={createElement:el,querySelector:s=>({'#stage':stage,'#status':status,'#customer-panel':panel,'#customer-confetti':party}[s]),querySelectorAll:()=>choices};
+ let timer,delay;
+ vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document,clearTimeout(){timer=null},setTimeout(f,ms){timer=f;delay=ms;return 1;}});
+ const click=next=>stage.click({target:{closest:()=>({dataset:{next}})}});
+ const plain=()=>{assert.equal(party.hidden,true);assert.equal(party.children.length,0);};
+ plain();click('basket');click('pay');assert.match(stage.innerHTML,/Order confirmed/);plain();
+ choices[1].click();plain();click('basket');plain();click('pay');assert.match(stage.innerHTML,/CHECK PASSED/);
+ assert.equal(party.hidden,false);assert.equal(party.children.length,1);assert(delay<1500);
+ timer();plain();assert.match(stage.innerHTML,/Order confirmed/);
+ click('ready');click('basket');click('pay');click('ready');plain();assert.equal(timer,null);
 });
 
 test('varied campaigns always finish, with finite bounded meters and resumable progress',async()=>{const e=await mod();for(let run=0;run<40;run++){const s=e.fresh('practice');for(let l=0;l<6;l++){['ada','bo','lex'].forEach(id=>e.hire(s,id));e.begin(s);s.tasks.forEach((t,i)=>{e.plan(s,t.id,'dev',['ada','bo','lex'][(i+run)%3]);e.plan(s,t.id,'priority',['Must','Should','Could','Won’t'][(i+run)%4]);});let turns=0;while(s.phase!=='gate'){assert(++turns<15);if(s.phase==='event')e.choose(s,(run+l)%2);else e.advance(s);assert(e.restore(JSON.stringify(s)));}e.release(s);e.next(s);for(const k of ['customers','leadership','energy','debt'])assert(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=100);}assert.equal(s.phase,'end');assert.equal(s.reports.length,6);}});
