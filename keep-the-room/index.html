@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Practise facilitating a release meeting. Hear objections, notice agenda drift and leave with a clear decision.">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>Keep the Room | Coded Female Arcade</title>
 <style>
 :root{color-scheme:dark;--bg:#171320;--panel:#231c33;--line:#4b3f60;--text:#fff3e7;--muted:#d2c4df;--gold:#ffcd82;--mint:#d5f1a1;--pink:#f0a8d5;--lilac:#d1b2ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#352244,transparent 66%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}main{width:min(1120px,100% - 40px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);gap:10px}.label,.tag,.status,.small{font:700 .77rem/1.35 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.label{color:var(--pink)}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted)}.hero{padding:34px 0 22px}.hero p{color:var(--muted);margin:6px 0 0}.hero h1{font-size:clamp(3rem,8vw,5.2rem);line-height:.98;letter-spacing:-.065em;margin:10px 0}.hero .label{color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,28px)}.side{display:grid;gap:16px}.side .panel{padding:19px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{color:var(--mint)}.top .label{color:var(--lilac)}h2{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.2;margin:14px 0}.person{display:flex;gap:13px;align-items:flex-start;background:#191426;border-radius:11px;padding:15px;border-left:3px solid var(--accent,var(--pink))}.avatar{display:grid;place-items:center;min-width:42px;height:42px;border-radius:50%;background:var(--accent,var(--pink));color:#22172b;font:900 .95rem ui-monospace,monospace}.your-turn{margin:0 0 10px 18px;padding:10px 13px;background:#302641;border-radius:10px;color:var(--text)}.your-turn .small{color:var(--lilac);display:block;margin-bottom:3px}.person strong{display:block}.role{font-size:.82rem;color:var(--muted)}blockquote{margin:6px 0 0;line-height:1.45}.choices{display:grid;gap:9px}.choice{display:flex;align-items:center;gap:12px;text-align:left;background:#302641;border:1px solid #68557d;border-radius:9px;padding:10px 13px;min-height:48px;width:100%}.choice:hover{background:#3e3056;border-color:var(--lilac)}.key{color:var(--lilac);font:700 .82rem ui-monospace,monospace}.section{color:var(--muted);margin:18px 0 8px}.flash{margin-top:14px;padding:10px 13px;border-radius:8px;background:#2c2541;color:var(--muted);font-size:.93rem}.warn{background:#382a26;color:#ffe2b6;border-left:3px solid var(--gold);padding:10px 13px;border-radius:7px;margin-top:14px}.warn strong{display:block}.side h2{font-size:1.1rem;margin:8px 0}.side p{font-size:.91rem;color:var(--muted);margin:5px 0 0}.bar{height:8px;background:#171223;border-radius:99px;overflow:hidden;margin:9px 0}.bar span{display:block;background:var(--mint);height:100%;border-radius:99px}.score{font-size:1.8rem;font-weight:800;line-height:1}.score small{font-size:.8rem;color:var(--muted)}.people{list-style:none;padding:0;margin:8px 0 0}.people li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:.86rem}.people li span{color:var(--muted);text-align:right}footer{padding:18px 0 32px;color:var(--muted);font-size:.82rem}.replay{background:var(--mint);color:#222815;border:0;border-radius:8px;padding:10px 16px;font-weight:800}.notes{padding-left:1.35em}.notes li{margin-bottom:.55em}.fail{color:var(--gold)}[hidden]{display:none!important}@media(max-width:690px){main{width:calc(100% - 24px)}.hero{padding-top:25px}.grid{grid-template-columns:1fr}.panel{padding:15px}.side{grid-template-columns:1fr 1fr}}@media(max-width:410px){.side{grid-template-columns:1fr}header .label{font-size:.63rem}.tag{font-size:.64rem}}@media(prefers-reduced-motion:no-preference){.choice,.bar span{transition:background .16s,width .25s}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#352244,transparent 66%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}main{width:min(1120px,100% - 40px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);gap:10px}.label,.tag,.status,.small{font:700 .77rem/1.35 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.label{color:var(--pink)}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted)}.hero{padding:34px 0 22px}.hero p{color:var(--muted);margin:6px 0 0}.hero h1{font-size:clamp(3rem,8vw,5.2rem);line-height:.98;letter-spacing:-.065em;margin:10px 0}.hero .label{color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,28px)}.side{display:grid;gap:16px}.side .panel{padding:19px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{color:var(--mint)}.top .label{color:var(--lilac)}h2{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.2;margin:14px 0}.person{display:flex;gap:13px;align-items:flex-start;background:#191426;border-radius:11px;padding:15px;border-left:3px solid var(--accent,var(--pink))}.avatar{display:grid;place-items:center;min-width:42px;height:42px;border-radius:50%;background:var(--accent,var(--pink));color:#22172b;font:900 .95rem ui-monospace,monospace}.drop-in{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}.drop-in .top .label{color:var(--gold)}.your-turn{margin:0 0 10px 18px;padding:10px 13px;background:#302641;border-radius:10px;color:var(--text)}.your-turn .small{color:var(--lilac);display:block;margin-bottom:3px}.person strong{display:block}.role{font-size:.82rem;color:var(--muted)}blockquote{margin:6px 0 0;line-height:1.45}.choices{display:grid;gap:9px}.choice{display:flex;align-items:center;gap:12px;text-align:left;background:#302641;border:1px solid #68557d;border-radius:9px;padding:10px 13px;min-height:48px;width:100%}.choice:hover{background:#3e3056;border-color:var(--lilac)}.key{color:var(--lilac);font:700 .82rem ui-monospace,monospace}.section{color:var(--muted);margin:18px 0 8px}.flash{margin-top:14px;padding:10px 13px;border-radius:8px;background:#2c2541;color:var(--muted);font-size:.93rem}.warn{background:#382a26;color:#ffe2b6;border-left:3px solid var(--gold);padding:10px 13px;border-radius:7px;margin-top:14px}.warn strong{display:block}.side h2{font-size:1.1rem;margin:8px 0}.side p{font-size:.91rem;color:var(--muted);margin:5px 0 0}.bar{height:8px;background:#171223;border-radius:99px;overflow:hidden;margin:9px 0}.bar span{display:block;background:var(--mint);height:100%;border-radius:99px}.score{font-size:1.8rem;font-weight:800;line-height:1}.score small{font-size:.8rem;color:var(--muted)}.people{list-style:none;padding:0;margin:8px 0 0}.people li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:.86rem}.people li span{color:var(--muted);text-align:right}footer{padding:18px 0 32px;color:var(--muted);font-size:.82rem}.replay{background:var(--mint);color:#222815;border:0;border-radius:8px;padding:10px 16px;font-weight:800}.notes{padding-left:1.35em}.notes li{margin-bottom:.55em}.fail{color:var(--gold)}[hidden]{display:none!important}@media(max-width:690px){main{width:calc(100% - 24px)}.hero{padding-top:25px}.grid{grid-template-columns:1fr}.panel{padding:15px}.side{grid-template-columns:1fr 1fr}}@media(max-width:410px){.side{grid-template-columns:1fr}header .label{font-size:.63rem}.tag{font-size:.64rem}}@media(prefers-reduced-motion:no-preference){.choice,.bar span{transition:background .16s,width .25s}}
 </style>
-<link rel="stylesheet" href="../arcade-navigation.css?v=20261026-return1"><script defer src="../arcade-navigation.js?v=20261026-return1"></script></head>
+<meta name="description" content="Practise facilitating a release meeting. Hear objections, notice agenda drift and leave with a clear decision."><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../arcade-navigation.css?v=20261026-return1"><script defer src="../arcade-navigation.js?v=20261026-return1"></script></head>
 <body><nav class="arcade-return-bar" aria-label="Arcade navigation"><a data-arcade-return href="../">← Return to arcade</a></nav><main id="main">
 <header><span class="label">Coded Female / Beyond the Blog</span><span class="tag">Meeting game</span></header>
 <div class="hero"><span class="label">Facilitation simulator / Case 01</span><h1>Keep the Room</h1><p>Everyone has a point. Your job: decide what can ship on Friday.</p></div>
@@ -26,9 +24,8 @@
 <div class="panel"><span class="label">Pinned agenda</span><h2>What can ship on Friday?</h2><p>Leave with a decision, an owner and a deadline. A conditional decision counts.</p><h2>Parking lot</h2><p id="parking">Nothing parked yet.</p></div>
 <div class="panel"><span class="label">Facilitation score</span><div class="score"><span id="score">0</span> <small>/ 100</small></div><div class="bar" role="progressbar" aria-label="Facilitation score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><p>Points update after each exchange. Pass at 70+ with a clear close.</p><ul class="people"><li>Alfred <span>Sponsor</span></li><li>Susan <span>Lead developer</span></li><li>Gregory <span id="gregory-status">Customer support</span></li></ul></div>
 </aside>
-</div><footer>One fictional meeting • Four conversations • No real-time pressure<br>Names are a nod to Isaac Asimov’s <cite>I, Robot</cite>.</footer>
-<noscript><p>Enable JavaScript to play this meeting simulation.</p></noscript>
-</main>
+</div><footer>One fictional meeting • Four conversations and one surprise interruption • No real-time pressure<br>Names are a nod to Isaac Asimov’s <cite>I, Robot</cite>.</footer>
+<noscript><p>Enable JavaScript to play this meeting simulation.</p></noscript></main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
@@ -37,8 +34,7 @@ const people={
  S:['SC','Susan Calvin','Lead developer','#d1b2ff'],
  L:['GP','Gregory Powell','Customer support','#d5f1a1']
 };
-const initial=()=>({i:0,points:0,drift:false,parked:false,heard:false,close:false,log:[],pending:null});
-let s=initial();
+const initial=()=>({i:0,points:0,drift:false,parked:false,heard:false,close:false,log:[],pending:null,ceo:{...pickDropIn(),answer:null,done:false,drift:false,bonus:0,parked:false,note:""}});
 const choice=(line,pts,note,change={})=>({line,pts,note,change});
 const rounds=[
  ()=>({title:'The sponsor adds one more thing',who:'P',say:'While everyone’s here, can we add a dashboard for Friday? Leadership will be in the demo.', choices:[
@@ -131,8 +127,62 @@ const follow=[
  'You scheduled another meeting without saying what evidence would unblock it.',0,{}, {close:false})
  ]
 ];
+const ideas=[
+ {name:'live AI checkout demo',pitch:'I want live AI recommendations at checkout by Friday. I’ve already mentioned it to the board. Who’s building it?',goal:'The board wants to see whether the suggestions are useful.'},
+ {name:'VIP priority checkout',pitch:'Give VIP customers a faster checkout by Friday. I’ve pencilled it into the launch update. Can someone commit now?',goal:'I promised our largest customer we’d make checkout faster for their team.'},
+ {name:'one-click gift checkout',pitch:'I want one-click gift checkout live on Friday. The campaign is ready. Please don’t tell me this needs another meeting.',goal:'Marketing needs something concrete to show in Friday’s campaign review.'}
+];
+let lastSlot=0;
+function pickDropIn(){
+ const slots=[1,2,3].filter(slot=>slot!==lastSlot);
+ const at=slots[Math.floor(Math.random()*slots.length)];
+ const idea=ideas[Math.floor(Math.random()*ideas.length)];
+ lastSlot=at;
+ return {at,idea};
+}
+function ceoScene(){
+ const x=s.ceo;
+ if(x.done||s.i!==x.at)return null;
+ const idea=x.idea;
+ const openings=[
+  '“What do you need to demonstrate by Friday? We’re here to decide whether checkout itself is ready.”',
+  '“All right, let’s plan '+idea.name+' now.”',
+  '“We’re not discussing that. Let’s get back to checkout.”'
+ ];
+ if(x.answer===null)return {say:idea.pitch,choices:openings};
+ const replies=[
+  idea.goal+' Fine, but ‘we’ll look at it’ won’t fly. Who’s coming back to me, and when?',
+  'Excellent. I’ll announce it now. You’re confirming it’ll be live by Friday, yes?',
+  'No. I came in because I need an answer today. If it can’t go live, what can you give me instead?'
+ ];
+ return {say:replies[x.answer],you:openings[x.answer],choices:[
+  '“Alfred and I will come back to you by 3 pm today with a demo option and what it would displace. Nothing new goes into Friday’s release without a checkout check.”',
+  '“Leave it with us. We’ll make Friday work somehow.”'
+ ]};
+}
+function ceoReply(i){
+ const x=s.ceo;
+ if(x.answer===null){
+  x.answer=i;
+  x.drift=i===1;
+  render(true);
+  return;
+ }
+ x.done=true;
+ x.drift=i===1;
+ x.bonus=i===0?(x.answer===0?5:3):0;
+ if(i===0)x.parked=true;
+ x.note=i===0
+  ?(x.answer===0?'You found out what the CEO needed and set a clear follow-up without changing Friday’s scope.':'You recovered the conversation and replaced a rushed answer with a concrete follow-up.')
+  :'The CEO left expecting a Friday commitment without a delivery check. The meeting still needs to make the real release decision.';
+ s.feedbackOverride='CEO bonus: '+x.note;
+ render(true);
+}
+
+let s=initial();
 function apply(change){
  Object.assign(s,change==='park'?{parked:true}:change);
+ if(change.drift===false)s.ceo.drift=false;
 }
 function take(index){
  const c=rounds[s.i]().choices[index];
@@ -147,24 +197,30 @@ function reply(index){
  apply(response.change);
  s.points+=Math.max(0,Math.min(25,s.pending.c.pts+response.pts));
  s.log.push(response.note);
+ s.feedbackOverride="";
  s.pending=null;
  s.i++;
  render(true);
 }
 function render(focus=false){
  const end=s.i===rounds.length;
- const pass=s.points>=70&&s.close;
- el('turn').textContent=end?'Meeting debrief':'Exchange '+(s.i+1)+' of '+rounds.length+(s.pending?' · Reply':'');
- el('stage').textContent=end?(pass?'PASS':'TRY AGAIN'):(s.drift?'Agenda slipping':'Meeting in progress');
- el('stage').classList.toggle('fail',end?!pass:s.drift);
- el('score').textContent=s.points;
- const meter=document.querySelector('.bar');meter.setAttribute('aria-valuenow',s.points);meter.firstElementChild.style.width=s.points+'%';
+ const points=Math.min(100,s.points+s.ceo.bonus);
+ const pass=points>=70&&s.close;
+ const surprise=end?null:ceoScene();
+ const drift=s.drift||s.ceo.drift;
+ el('game').classList.toggle('drop-in',!!surprise);
+ el('turn').textContent=end?'Meeting debrief':surprise?'Bonus interruption':'Exchange '+(s.i+1)+' of '+rounds.length+(s.pending?' · Reply':'');
+ el('stage').textContent=end?(pass?'PASS':'TRY AGAIN'):(drift?'Agenda slipping':surprise?'CEO joined':'Meeting in progress');
+ el('stage').classList.toggle('fail',end?!pass:drift);
+ el('score').textContent=points;
+ const meter=document.querySelector('.bar');meter.setAttribute('aria-valuenow',points);meter.firstElementChild.style.width=points+'%';
  el('gregory-status').textContent=s.heard?'Evidence heard':'Customer support';
  el('parking').textContent=s.parked?'Dashboard demo · Alfred to scope separately before Friday.':'Nothing parked yet.';
- el('warning').hidden=end||!s.drift;
- el('warning-copy').textContent='Dashboard design is taking over. Bring the room back to what can safely ship on Friday.';
- el('feedback').hidden=end||!!s.pending||!s.log.length;
- el('feedback').textContent=s.log.at(-1)||'';
+ if(s.ceo.parked)el('parking').textContent=(s.parked?el('parking').textContent+' ':'')+s.ceo.idea.name+' · Alfred and you to follow up by 3 pm today.';
+ el('warning').hidden=end||!drift;
+ el('warning-copy').textContent=s.ceo.drift?'The new idea is taking over. Separate the CEO’s request from what the team can safely ship.':'Dashboard design is taking over. Bring the room back to what can safely ship on Friday.';
+ el('feedback').hidden=end||!!surprise||!!s.pending||!(s.log.length||s.feedbackOverride);
+ el('feedback').textContent=s.feedbackOverride||s.log.at(-1)||'';
  const actions=el('actions');
  actions.replaceChildren();
  if(end){
@@ -172,8 +228,23 @@ function render(focus=false){
   el('speaker').textContent=pass?'You moved the decision forward without promising more than the team could verify.':!s.close?'A pass needs a decision or explicit hold, a named owner and a deadline.':'Try keeping the agenda on track and getting the missing evidence into the room.';
   const list=document.createElement('ol');list.className='notes';
   for(const note of s.log){const li=document.createElement('li');li.textContent=note;list.append(li);}
+  const bonus=document.createElement('p');bonus.className='flash';bonus.textContent='CEO bonus: +'+s.ceo.bonus+' · '+s.ceo.note;
   const btn=document.createElement('button');btn.type='button';btn.className='replay';btn.textContent='Try the meeting again';btn.onclick=()=>{s=initial();render(true)};
-  actions.append(list,btn);
+  actions.append(list,bonus,btn);
+ } else if(surprise){
+  el('turn-title').textContent=s.ceo.answer===null?'The CEO bursts in':'The CEO wants an answer';
+  el('speaker').innerHTML='<div class="person" style="--accent:var(--gold)"><span class="avatar" aria-hidden="true">CEO</span><div><strong>CEO</strong><div class="role">Unscheduled visitor</div><blockquote>“'+surprise.say+'”</blockquote></div></div>';
+  if(surprise.you){
+   const yours=document.createElement('div');yours.className='your-turn';
+   const name=document.createElement('span');name.className='small';name.textContent='You said';
+   const line=document.createElement('span');line.textContent=surprise.you;
+   yours.append(name,line);el('speaker').prepend(yours);
+  }
+  const label=document.createElement('p');label.className='small section';label.textContent='What do you say?';actions.append(label);
+  const group=document.createElement('div');group.className='choices';actions.append(group);
+  surprise.choices.forEach((line,i)=>{
+   const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=line;b.onclick=()=>ceoReply(i);group.append(b);
+  });
  } else{
   const r=rounds[s.i]();
   const f=s.pending?follow[s.i][s.pending.index]:null;
