@@ -1,11 +1,12 @@
 # Coded Female learning games
 
-Seventeen browser games together in one repository, including shared-engine learning challenges, standalone games and The Project Floor’s AI programme simulation. All content uses fictional organisations and curated feedback. No live AI service or accounts are needed.
+Eighteen browser games together in one repository, including shared-engine learning challenges, standalone games and The Project Floor’s AI programme simulation. All content uses fictional organisations and curated feedback. No live AI service or accounts are needed.
 
 Play the collection: https://codedfemale-dev.github.io/coded-female-games/
 
 | Game | What you practise | Play |
 | --- | --- | --- |
+| Keep the Room | Agenda drift, stakeholder pushback, evidence and clear meeting decisions | [Play](https://codedfemale-dev.github.io/coded-female-games/keep-the-room/) |
 | The Project Floor | Multi-agent roles, context, handoffs, CEO questions, revisions and human approval in an AI programme | [Play](https://codedfemale-dev.github.io/coded-female-games/project-floor/) |
 | Release Manager: Ship Happens | Team hiring, release planning, MoSCoW, RICE and consequences across six releases | [Play](https://codedfemale-dev.github.io/coded-female-games/release-manager/) |
 | Product Quest | Stakeholder pitches, trade-offs and resource management in a retro RPG | [Play](https://codedfemale-dev.github.io/coded-female-games/product-quest/) |
@@ -15,7 +16,6 @@ Play the collection: https://codedfemale-dev.github.io/coded-female-games/
 | Choice Matters | Clear pricing, voluntary extras, neutral choices, honest urgency and cancellation | [Play](https://codedfemale-dev.github.io/coded-female-games/choice-matters/) |
 | Metric Makeover | Outcome measures, denominators, tail performance, funnels, guardrails and causation | [Play](https://codedfemale-dev.github.io/coded-female-games/metric-makeover/) |
 | The Stakeholder Room | Questions, trade-offs, scope, risk, promises and shared agreements | [Play](https://codedfemale-dev.github.io/coded-female-games/the-stakeholder-room/) |
-
 | Spot the Scam | Message judgement and scam awareness | [Play](https://codedfemale-dev.github.io/coded-female-games/spot-the-scam/) |
 | AI Escape Room | Clear briefs, evidence and instruction boundaries | [Play](https://codedfemale-dev.github.io/coded-female-games/ai-escape-room/) |
 | Prompt Practice | Useful prompts and scripted responses | [Play](https://codedfemale-dev.github.io/coded-female-games/prompt-practice/) |
@@ -23,6 +23,7 @@ Play the collection: https://codedfemale-dev.github.io/coded-female-games/
 | Sprint Survival | Priorities, delivery and team wellbeing | [Play](https://codedfemale-dev.github.io/coded-female-games/sprint-survival/) |
 | Bug Bash | Developer arcade with a practice mode | [Play](https://codedfemale-dev.github.io/coded-female-games/bug-bash/) |
 | First Code Playground | Beginner coding experiments | [Play](https://codedfemale-dev.github.io/coded-female-games/first-code-playground/) |
+| Mission Control: First Contact | Repair, validation and delivery rehearsals | [Play](https://codedfemale-dev.github.io/coded-female-games/mission-control/) |
 
 The six shared-engine games contain 32 challenges. The seven earlier games retain their own formats. Repair and redesign games allow retries. Code choices run real predefined JavaScript functions against the displayed test cases, without evaluating player-supplied code. Conversation and agent meters are simplified learning models; they are not measures of real people or operational readiness. Downloads include the decisions, reasoning and further reading. Each of the six shared-engine games also ends with an optional, unscored follow-up situation: compare three responses with specific feedback, inspect a worked example and write a reflection. The reflection and practice attempts are included in the readable and downloadable field notes. These reset on replay or reload; download notes to keep them. No AI grades the reflection.
 
@@ -41,7 +42,7 @@ node --test tests.mjs learning-tests.mjs migration-tests.mjs */tests.cjs
 
 ## Publication
 
-GitHub Pages can deploy the root of the `main` branch. `.nojekyll` keeps it a plain static site. Each game is a separate directory with a direct play URL. All 17 games are stored in this repository and linked from the landing page. The seven earlier standalone repositories remain available so existing links keep working. Future collection updates should be made here. `MIGRATION.json` records the source commits used during consolidation.
+GitHub Pages can deploy the root of the `main` branch. `.nojekyll` keeps it a plain static site. Each game is a separate directory with a direct play URL. All 18 games are stored in this repository and linked from the landing page. The seven earlier standalone repositories remain available so existing links keep working. Future collection updates should be made here. `MIGRATION.json` records the source commits used during consolidation.
 
 ## Originality and guidance
 
