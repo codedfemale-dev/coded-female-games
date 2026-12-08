@@ -22,6 +22,26 @@ test('both sensible routes and mixed sensible routes earn the same completion cr
   const m=await engine;
   for(const indices of [()=>0,()=>1,s=>(s.boss+s.round)%2]){const s=await run(indices);assert.equal(m.scorecard(s).total,3150);assert.equal(s.log.length,21);assert(s.log.every(l=>l.kind==='sound'));}
 });
+test('Ada recalls the final Vivian discovery decision without changing play or credit',async()=>{
+  const m=await engine;
+  function reachAda(first,revision=0){
+    let s=m.act(m.initialState(),{type:'start'}),guard=0;
+    while(s.boss<2&&guard++<30){
+      assert.equal(m.discoveryHandoff(s),null);
+      if(s.phase==='review')s=m.act(s,{type:'choose',index:revision});
+      else if(s.phase==='battle')s=m.act(s,{type:'choose',index:s.boss===0&&s.round===0?first:0});
+      else s=m.act(s,{type:s.phase==='feedback'?'continue':'next'});
+    }
+    assert.equal(s.boss,2);assert.equal(s.round,0);return s;
+  }
+  const observer=reachAda(0),comparer=reachAda(1),revised=reachAda(2,1);
+  assert.match(m.discoveryHandoff(observer),/watch how people spill/);
+  assert.match(m.discoveryHandoff(comparer),/compare a rough prototype/);
+  assert.equal(m.discoveryHandoff(revised),m.discoveryHandoff(comparer));
+  assert.equal(observer.score,comparer.score);assert.equal(observer.score,revised.score);
+  assert.equal(m.discoveryHandoff(m.act(observer,{type:'choose',index:0})),null);
+  assert.equal(m.discoveryHandoff(m.act(m.act(observer,{type:'choose',index:0}),{type:'continue'})),null);
+});
 test('every meeting covers all three decisions and does not end immediately after a choice',async()=>{
   const m=await engine;let s=m.act(m.initialState(),{type:'start'});
   for(let r=0;r<3;r++){assert.equal(s.round,r);s=m.act(s,{type:'choose',index:0});assert.equal(s.phase,'feedback');assert.equal(s.approved,0);s=m.act(s,{type:'continue'});assert.equal(s.phase,r===2?'won':'battle');}

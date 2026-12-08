@@ -6,6 +6,15 @@ export const TARGET=80;
 export const initialState=()=>({phase:'intro',boss:0,round:0,alignment:0,energy:80,breakUsed:false,approved:0,turns:0,score:0,log:[],feedback:null,notice:''});
 const clamp=n=>Math.max(0,Math.min(100,n));
 export const openQuestions=s=>s.log.filter(l=>l.boss===s.boss&&l.kind==='gap');
+const discoveryReplies=[
+  'You agreed to watch how people spill their soup before choosing a shape. What do you still need to see before we lock the first build?',
+  'You agreed to compare a rough prototype with people’s usual spoons. What could that comparison rule out, and what would it still leave open?'
+];
+export function discoveryHandoff(s){
+  if(s.boss!==2||s.round!==0||!['battle','review'].includes(s.phase))return null;
+  const discovery=s.log.find(l=>l.boss===0&&l.round===0&&l.kind==='sound');
+  return discoveryReplies[discovery?.choiceIndex]??null;
+}
 const recalculate=s=>({...s,alignment:s.log.filter(l=>l.boss===s.boss).reduce((n,l)=>n+l.gain,0),score:s.log.filter(l=>l.kind==='sound').length*100});
 
 export function act(state,action) {
@@ -29,7 +38,7 @@ export function act(state,action) {
   if(!choice)return state;
   const review=s.phase==='review',existing=s.log.find(l=>l.boss===s.boss&&l.round===s.round);
   if(!review&&existing)return state;
-  const entry={boss:s.boss,round:s.round,name:bosses[s.boss].name,question:r.question,answer:choice.text,kind:choice.kind,gain:choice.gain,result:choice.result,tradeoff:choice.tradeoff,commitment:choice.commitment,firstAnswer:existing?.firstAnswer||choice.text,firstKind:existing?.firstKind||choice.kind,revisions:existing?[...existing.revisions,{answer:choice.text,kind:choice.kind}]:[]};
+  const entry={boss:s.boss,round:s.round,name:bosses[s.boss].name,question:r.question,answer:choice.text,choiceIndex:action.index,kind:choice.kind,gain:choice.gain,result:choice.result,tradeoff:choice.tradeoff,commitment:choice.commitment,firstAnswer:existing?.firstAnswer||choice.text,firstKind:existing?.firstKind||choice.kind,revisions:existing?[...existing.revisions,{answer:choice.text,kind:choice.kind}]:[]};
   s.log=existing?s.log.map(l=>l===existing?entry:l):[...s.log,entry];
   s.energy=clamp(s.energy-6);s.turns++;
   s=recalculate(s);
