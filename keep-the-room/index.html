@@ -7,12 +7,17 @@
 <style>
 :root{color-scheme:dark;--bg:#171320;--panel:#231c33;--line:#4b3f60;--text:#fff3e7;--muted:#d2c4df;--gold:#ffcd82;--mint:#d5f1a1;--pink:#f0a8d5;--lilac:#d1b2ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#352244,transparent 66%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}main{width:min(1120px,100% - 40px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);gap:10px}.label,.tag,.status,.small{font:700 .77rem/1.35 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.label{color:var(--pink)}.tag{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted)}.hero{padding:34px 0 22px}.hero p{color:var(--muted);margin:6px 0 0}.hero h1{font-size:clamp(3rem,8vw,5.2rem);line-height:.98;letter-spacing:-.065em;margin:10px 0}.hero .label{color:var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:clamp(16px,3vw,28px)}.side{display:grid;gap:16px}.side .panel{padding:19px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status{color:var(--mint)}.top .label{color:var(--lilac)}h2{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.2;margin:14px 0}.person{display:flex;gap:13px;align-items:flex-start;background:#191426;border-radius:11px;padding:15px;border-left:3px solid var(--accent,var(--pink))}.avatar{display:grid;place-items:center;min-width:42px;height:42px;border-radius:50%;background:var(--accent,var(--pink));color:#22172b;font:900 .95rem ui-monospace,monospace}.drop-in{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}.drop-in .top .label{color:var(--gold)}.your-turn{margin:0 0 10px 18px;padding:10px 13px;background:#302641;border-radius:10px;color:var(--text)}.your-turn .small{color:var(--lilac);display:block;margin-bottom:3px}.person strong{display:block}.role{font-size:.82rem;color:var(--muted)}blockquote{margin:6px 0 0;line-height:1.45}.choices{display:grid;gap:9px}.choice{display:flex;align-items:center;gap:12px;text-align:left;background:#302641;border:1px solid #68557d;border-radius:9px;padding:10px 13px;min-height:48px;width:100%}.choice:hover{background:#3e3056;border-color:var(--lilac)}.key{color:var(--lilac);font:700 .82rem ui-monospace,monospace}.section{color:var(--muted);margin:18px 0 8px}.flash{margin-top:14px;padding:10px 13px;border-radius:8px;background:#2c2541;color:var(--muted);font-size:.93rem}.warn{background:#382a26;color:#ffe2b6;border-left:3px solid var(--gold);padding:10px 13px;border-radius:7px;margin-top:14px}.warn strong{display:block}.side h2{font-size:1.1rem;margin:8px 0}.side p{font-size:.91rem;color:var(--muted);margin:5px 0 0}.bar{height:8px;background:#171223;border-radius:99px;overflow:hidden;margin:9px 0}.bar span{display:block;background:var(--mint);height:100%;border-radius:99px}.score{font-size:1.8rem;font-weight:800;line-height:1}.score small{font-size:.8rem;color:var(--muted)}.people{list-style:none;padding:0;margin:8px 0 0}.people li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:.86rem}.people li span{color:var(--muted);text-align:right}footer{padding:18px 0 32px;color:var(--muted);font-size:.82rem}.replay{background:var(--mint);color:#222815;border:0;border-radius:8px;padding:10px 16px;font-weight:800}.resource{margin:0 0 16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);font-size:.92rem}.resource a{color:var(--mint);font-weight:700;text-underline-offset:3px}.resource a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.notes{padding-left:1.35em}.notes li{margin-bottom:.55em}.fail{color:var(--gold)}[hidden]{display:none!important}@media(max-width:690px){main{width:calc(100% - 24px)}.hero{padding-top:25px}.grid{grid-template-columns:1fr}.panel{padding:15px}.side{grid-template-columns:1fr 1fr}}@media(max-width:410px){.side{grid-template-columns:1fr}header .label{font-size:.63rem}.tag{font-size:.64rem}}@media(prefers-reduced-motion:no-preference){.choice,.bar span{transition:background .16s,width .25s}}
+
+h2{scroll-margin-top:80px}.draft-banner{margin-top:18px;border:1px solid var(--gold);padding:10px 14px;border-radius:10px;color:var(--gold)}
+.campaign{margin:0 0 18px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#1e182c}.level-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}.level-button{background:#302641;border:1px solid #68557d;color:var(--text);text-align:left;padding:12px;border-radius:9px;min-height:80px}.level-button strong,.level-button span{display:block}.level-button span{font-size:.875rem;color:var(--muted);margin-top:4px}.level-button[aria-current=step]{border-color:var(--gold);box-shadow:inset 0 3px var(--gold)}.level-button:disabled{opacity:.65;cursor:not-allowed}.level-button .complete{color:var(--mint)}.quiet{border:1px solid var(--line);background:transparent;border-radius:7px;padding:8px 12px;font-size:.875rem}.level-brief{margin-bottom:18px}.level-brief p{color:var(--muted);max-width:78ch;margin-bottom:0}.level-brief .carry{border-left:3px solid var(--gold);padding-left:12px;color:var(--gold)}.requirements{padding-left:18px;font-size:.875rem;color:var(--muted)}.requirements li{margin:7px 0}.requirements .met{color:var(--mint)}#campaign-status{font-size:.875rem;color:var(--muted);margin-bottom:0}.next-level{margin:10px 0 0 10px}a{color:var(--mint)}@media(max-width:690px){.level-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:1fr}.next-level{margin-left:0;display:block}}@media(max-width:360px){.level-nav{grid-template-columns:1fr}}
 </style>
-<meta name="description" content="Practise facilitating a release meeting. Hear objections, notice agenda drift and leave with a clear decision."><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../arcade-navigation.css?v=20261026-return1"><script defer src="../arcade-navigation.js?v=20261026-return1"></script></head>
+<meta name="description" content="Practise facilitation across six increasingly challenging meetings. Handle pushback, check evidence and leave with an accountable decision."><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../arcade-navigation.css?v=20261026-return1"><script defer src="../arcade-navigation.js?v=20261026-return1"></script></head>
 <body><nav class="arcade-return-bar" aria-label="Arcade navigation"><a data-arcade-return href="../">← Return to arcade</a></nav><main id="main">
 <header><span class="label">Coded Female / Beyond the Blog</span><span class="tag">Meeting game</span></header>
-<div class="hero"><span class="label">Facilitation simulator / Case 01</span><h1>Keep the Room</h1><p>Everyone has a point. Your job: decide what can ship on Friday.</p></div>
+<div class="draft-banner" id="draft-banner" hidden><strong>Draft review</strong> · Five new levels to try. Jump to any meeting below. Nothing has been deployed.</div><div class="hero"><span class="label">Facilitation simulator / Six levels</span><h1>Keep the Room</h1><p>Six meetings. Competing demands. Your job: leave with a decision people can act on.</p></div>
 <p class="resource">For your next meeting: <a href="facilitator-sheet.pdf" download="Keep-the-Room-Facilitator-Sheet.pdf">Download the facilitator’s cheat sheet (PDF)</a></p>
+<section class="campaign" aria-label="Meeting levels"><div class="top"><span class="label">Six meetings. Rising stakes.</span><button class="quiet" id="restart-campaign" type="button">Restart campaign</button></div><div class="level-nav" id="level-nav"></div><p id="campaign-status" role="status"></p></section>
+<section class="level-brief panel" aria-labelledby="level-title"><span class="label" id="level-skill"></span><h2 id="level-title"></h2><p id="level-brief"></p><p class="carry" id="carry-context" hidden></p></section>
 <div class="grid">
 <section class="panel" aria-labelledby="turn-title" id="game">
 <div class="top"><span class="label" id="turn"></span><span class="status" id="stage"></span></div>
@@ -22,253 +27,12 @@
 <div id="actions"></div>
 </section>
 <aside class="side" aria-label="Meeting board">
-<div class="panel"><span class="label">Pinned agenda</span><h2>What can ship on Friday?</h2><p>Leave with a decision, an owner and a deadline. A conditional decision counts.</p><h2>Parking lot</h2><p id="parking">Nothing parked yet.</p></div>
-<div class="panel"><span class="label">Facilitation score</span><div class="score"><span id="score">0</span> <small>/ 100</small></div><div class="bar" role="progressbar" aria-label="Facilitation score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><p>Points update after each exchange. Pass at 70+ with a clear close.</p><ul class="people"><li>Alfred <span>Sponsor</span></li><li>Susan <span>Lead developer</span></li><li>Gregory <span id="gregory-status">Customer support</span></li></ul></div>
+<div class="panel"><span class="label">Pinned agenda</span><h2 id="agenda-title">What can ship on Friday?</h2><p>Leave with a decision, an owner and a deadline. A conditional decision counts.</p><h2>Parking lot</h2><p id="parking">Nothing parked yet.</p></div>
+<div class="panel"><span class="label">Facilitation score</span><div class="score"><span id="score">0</span> <small>/ 100</small></div><div class="bar" role="progressbar" aria-label="Facilitation score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><p id="pass-rule">Points update after each exchange. Pass at 70+ with a clear close.</p><ul class="requirements" id="requirements"></ul><ul class="people"><li>Alfred <span id="alfred-status">Sponsor</span></li><li>Susan <span>Lead developer</span></li><li>Gregory <span id="gregory-status">Customer support</span></li></ul></div>
 </aside>
-</div><footer>One fictional meeting • Four conversations and one surprise interruption • No real-time pressure<br>Names are a nod to Isaac Asimov’s <cite>I, Robot</cite>.</footer>
+</div><footer>Six fictional meetings • Branching conversations and surprise interruptions • No real-time pressure<br>Progress lasts for this visit. Reloading starts a new campaign.<br>Names are a nod to Isaac Asimov’s <cite>I, Robot</cite>.</footer>
 <noscript><p>Enable JavaScript to play this meeting simulation.</p></noscript></main>
-<script>
-'use strict';
-const el=id=>document.getElementById(id);
-const people={
- P:['AL','Alfred Lanning','Sponsor','#f0a8d5'],
- S:['SC','Susan Calvin','Lead developer','#d1b2ff'],
- L:['GP','Gregory Powell','Customer support','#d5f1a1']
-};
-const initial=()=>({i:0,points:0,drift:false,parked:false,heard:false,close:false,log:[],pending:null,ceo:{...pickDropIn(),answer:null,done:false,drift:false,bonus:0,parked:false,note:""}});
-const choice=(line,pts,note,change={})=>({line,pts,note,change});
-const rounds=[
- ()=>({title:'The sponsor adds one more thing',who:'P',say:'While everyone’s here, can we add a dashboard for Friday? Leadership will be in the demo.', choices:[
- choice('“What does leadership need to see? Could we demo it separately and keep this slot for the release decision?”',25,'You acknowledged the request and gave Alfred a separate route for the demo.','park'),
- choice('“Sure. Let’s sketch out the dashboard first.”',6,'The room moved from deciding what ships to designing something new.',{drift:true}),
- choice('“That’s not on the agenda. Next.”',12,'You protected the agenda but left Alfred’s need unanswered.')] }),
- ()=>({title:'The developer won’t commit',who:'S',say:s.drift?'I can’t size this dashboard now. And I still can’t sign off checkout: retries haven’t passed.':'I can’t sign off checkout for Friday. The payment retry still fails in testing.',choices:[
- choice(s.drift?'“Let’s park dashboard design with Alfred for Thursday. Susan, what would make checkout ready?”':'“What must pass before you can sign off? Let’s make that our Friday release condition.”',25,s.drift?'You recovered the agenda and turned the retry risk into a release condition.':'You turned a valid engineering concern into a release condition.',s.drift?{parked:true,drift:false}:{}),
- choice('“Let’s work out which charts the dashboard needs before we decide.”',5,'Nobody has decided what to do about the payment failure.',{drift:true}),
- choice('“We’ll deal with retries after launch. Can you commit to Friday?”',8,'You kept the date visible but dismissed a risk that could stop customers paying.')] }),
- ()=>({title:'Someone quieter has evidence',who:'L',say:'Can I add something from support before we commit?',choices:[
- choice('“Yes. What are customers seeing, and does it change what we can ship?”',25,'Gregory shared three reports from customers who couldn’t complete payment after retrying. That made the risk concrete.',{heard:true}),
- choice('“Give us the headline now, and put the examples in the release notes afterwards.”',19,'You heard the key point: customers have reported failed checkout retries. The detail still needs checking.',{heard:true}),
- choice('“We’re short on time. Could you message me after?”',6,'The room made its decision without the customer reports.')] }),
- ()=>({title:'Close the meeting',who:'P',say:'I have to jump. What am I telling leadership about Friday?',choices:[
- choice('“Checkout only if retries pass. Susan owns the check by Thursday at 3 pm; if it fails, I’ll tell leadership we’re holding.”',25,'You recorded a conditional decision, a named owner and a deadline.',{close:true,drift:false}),
- choice('“We’re on for Friday. Thanks, everyone.”',5,'That sounds decisive, but there’s no test, no owner and no fallback.'),
- choice('“Let’s hold the decision. Susan, bring the retry test results Thursday at 3 pm and I’ll reconvene for a go/no-go.”',25,'A deliberate hold is a valid outcome. The evidence, owner and deadline are clear.',{close:true,drift:false})] })
-];
-const exchange=(say,yes,no,good,bad,delta=0,goodChange={},badChange={})=>({say,replies:[
- choice(yes,delta,good,goodChange),choice(no,-7,bad,badChange)
-]});
-const follow=[
- [
- exchange('Fair. Leadership mainly wants to see the trend. Can I promise them something for Friday, or not?',
- '“Promise a walkthrough of the existing numbers, not a new feature. Can you own that conversation?”',
- '“Promise the new dashboard. We’ll sort it out.”',
- 'Alfred has something concrete for leadership without promising engineering work.',
- 'You made the promise you had just avoided.',0,{}, {drift:true,parked:false}),
- exchange('Great. Can we get filters and an export in there too? It needs to look finished for leadership.',
- '“We’re designing a new feature in a release meeting. Alfred, can you own a separate demo discussion?”',
- '“Sure, let’s go through the filters first.”',
- 'You spotted the drift and gave the sponsor a next step.',
- 'The dashboard is now taking up the release discussion.',10,{drift:false,parked:true},{drift:true}),
- exchange('I hear you, but “not on the agenda” isn’t much help when I’m the one briefing leadership. What can I tell them?',
- '“Tell them we’re deciding the release now. Let’s find a separate way to show the numbers; can you own that?”',
- '“Tell them the meeting ran out of time.”',
- 'You returned to the sponsor’s actual need without derailing the meeting.',
- 'You ended the exchange without giving the sponsor a useful answer.',6,{drift:false,parked:true})
- ],
- [
- exchange('That’s fair. One retry going through isn’t enough, though. What if a customer retries twice and we charge them twice?',
- '“Then the check is both: an order completes and the customer is charged exactly once, even after a second retry.”',
- '“If the first retry works, I think we can call it done.”',
- 'You turned Susan’s concern into a specific customer-facing release check.',
- 'You left duplicate charging out of the test.'),
- exchange('No, I’m not estimating charts while checkout is broken. Who decides whether payment is safe enough to release?',
- '“Let’s park the charts with Alfred. Susan, tell us what would give you enough evidence to sign off checkout.”',
- '“Let’s finish the chart list and come back to payment if we have time.”',
- 'You brought the conversation back to the release and made room for the technical evidence.',
- 'You still don’t have a release condition.',10,{parked:true,drift:false}),
- exchange('No. If customers can’t pay, Friday isn’t a release date; it’s a guess. Do you want my recommendation or just a yes?',
- '“Your recommendation. What has to pass, and what should we hold if it doesn’t?”',
- '“I just need a yes for the update.”',
- 'You stopped pressing for a promise and asked for evidence.',
- 'You asked for agreement while leaving the blocker unresolved.',9)
- ],
- [
- exchange('Three customers told us they didn’t know whether they’d paid after a retry. Three reports don’t tell us how widespread it is. What will you take from that?',
- '“It’s a reason to test the whole payment journey, not a claim about how many people are affected.”',
- '“I’ll tell leadership the checkout fails for most customers.”',
- 'You used the reports without overstating what they proved.',
- 'You turned three reports into a claim about most customers.'),
- exchange('The headline is that people couldn’t tell if they’d paid. I can send examples later, but does that change today’s decision?',
- '“Yes. Let’s check that customers receive a clear confirmation after retrying, before we release.”',
- '“No. Put it in the notes so we can say we discussed it.”',
- 'Support evidence changed what the team will verify.',
- 'You heard the evidence but did not use it.'),
- exchange('I can message you, but by then you’ll have made the call. Can I have twenty seconds now?',
- '“Yes. Give us the one thing that changes the decision.”',
- '“Please send it afterwards. We’re moving on.”',
- 'You made time for the customer evidence before the decision.',
- 'The meeting moved on without hearing what customers experienced.',10,{heard:true})
- ],
- [
- exchange('I can work with a conditional yes. If Susan doesn’t have the result by three, what do I tell leadership?',
- '“Friday is still on hold. No pass by three means no release commitment.”',
- '“Tell them Friday is confirmed, unless someone objects.”',
- 'You made the default clear: no evidence, no promise.',
- 'You turned a conditional decision into a promise.',0,{}, {close:false}),
- exchange('Good, but what exactly is ready, and who tells me if that changes?',
- '“Let me correct that: Friday isn’t confirmed. Susan owns the retry result by Thursday at three; I’ll update you then.”',
- '“Somebody from engineering will let you know.”',
- 'You corrected the promise and put a person and a deadline on the next step.',
- 'The close still has no clear owner or deadline.',12,{close:true,drift:false}),
- exchange('I’d rather have a yes, but fine. What are we expecting Susan to bring on Thursday so we don’t have this meeting twice?',
- '“A retry result and evidence the customer was charged only once. Then we decide whether to release.”',
- '“Whatever update she has. We’ll take it from there.”',
- 'The hold has a purpose, a named owner and a deadline.',
- 'You scheduled another meeting without saying what evidence would unblock it.',0,{}, {close:false})
- ]
-];
-const ideas=[
- {name:'live AI checkout demo',pitch:'I want live AI recommendations at checkout by Friday. I’ve already mentioned it to the board. Who’s building it?',goal:'The board wants to see whether the suggestions are useful.'},
- {name:'VIP priority checkout',pitch:'Give VIP customers a faster checkout by Friday. I’ve pencilled it into the launch update. Can someone commit now?',goal:'I promised our largest customer we’d make checkout faster for their team.'},
- {name:'one-click gift checkout',pitch:'I want one-click gift checkout live on Friday. The campaign is ready. Please don’t tell me this needs another meeting.',goal:'Marketing needs something concrete to show in Friday’s campaign review.'}
-];
-let lastSlot=0;
-function pickDropIn(){
- const slots=[1,2,3].filter(slot=>slot!==lastSlot);
- const at=slots[Math.floor(Math.random()*slots.length)];
- const idea=ideas[Math.floor(Math.random()*ideas.length)];
- lastSlot=at;
- return {at,idea};
-}
-function ceoScene(){
- const x=s.ceo;
- if(x.done||s.i!==x.at)return null;
- const idea=x.idea;
- const openings=[
-  '“What do you need to demonstrate by Friday? We’re here to decide whether checkout itself is ready.”',
-  '“All right, let’s plan '+idea.name+' now.”',
-  '“We’re not discussing that. Let’s get back to checkout.”'
- ];
- if(x.answer===null)return {say:idea.pitch,choices:openings};
- const replies=[
-  idea.goal+' Fine, but ‘we’ll look at it’ won’t fly. Who’s coming back to me, and when?',
-  'Excellent. I’ll announce it now. You’re confirming it’ll be live by Friday, yes?',
-  'No. I came in because I need an answer today. If it can’t go live, what can you give me instead?'
- ];
- return {say:replies[x.answer],you:openings[x.answer],choices:[
-  '“Alfred and I will come back to you by 3 pm today with a demo option and what it would displace. Nothing new goes into Friday’s release without a checkout check.”',
-  '“Leave it with us. We’ll make Friday work somehow.”'
- ]};
-}
-function ceoReply(i){
- const x=s.ceo;
- if(x.answer===null){
-  x.answer=i;
-  x.drift=i===1;
-  render(true);
-  return;
- }
- x.done=true;
- x.drift=i===1;
- x.bonus=i===0?(x.answer===0?5:3):0;
- if(i===0)x.parked=true;
- x.note=i===0
-  ?(x.answer===0?'You found out what the CEO needed and set a clear follow-up without changing Friday’s scope.':'You recovered the conversation and replaced a rushed answer with a concrete follow-up.')
-  :'The CEO left expecting a Friday commitment without a delivery check. The meeting still needs to make the real release decision.';
- s.feedbackOverride='CEO bonus: '+x.note;
- render(true);
-}
-
-let s=initial();
-function apply(change){
- Object.assign(s,change==='park'?{parked:true}:change);
- if(change.drift===false)s.ceo.drift=false;
-}
-function take(index){
- const c=rounds[s.i]().choices[index];
- if(!c)return;
- apply(c.change);
- s.pending={index,c};
- render(true);
-}
-function reply(index){
- const response=follow[s.i][s.pending.index].replies[index];
- if(!response)return;
- apply(response.change);
- s.points+=Math.max(0,Math.min(25,s.pending.c.pts+response.pts));
- s.log.push(response.note);
- s.feedbackOverride="";
- s.pending=null;
- s.i++;
- render(true);
-}
-function render(focus=false){
- const end=s.i===rounds.length;
- const points=Math.min(100,s.points+s.ceo.bonus);
- const pass=points>=70&&s.close;
- const surprise=end?null:ceoScene();
- const drift=s.drift||s.ceo.drift;
- el('game').classList.toggle('drop-in',!!surprise);
- el('turn').textContent=end?'Meeting debrief':surprise?'Bonus interruption':'Exchange '+(s.i+1)+' of '+rounds.length+(s.pending?' · Reply':'');
- el('stage').textContent=end?(pass?'PASS':'TRY AGAIN'):(drift?'Agenda slipping':surprise?'CEO joined':'Meeting in progress');
- el('stage').classList.toggle('fail',end?!pass:drift);
- el('score').textContent=points;
- const meter=document.querySelector('.bar');meter.setAttribute('aria-valuenow',points);meter.firstElementChild.style.width=points+'%';
- el('gregory-status').textContent=s.heard?'Evidence heard':'Customer support';
- el('parking').textContent=s.parked?'Dashboard demo · Alfred to scope separately before Friday.':'Nothing parked yet.';
- if(s.ceo.parked)el('parking').textContent=(s.parked?el('parking').textContent+' ':'')+s.ceo.idea.name+' · Alfred and you to follow up by 3 pm today.';
- el('warning').hidden=end||!drift;
- el('warning-copy').textContent=s.ceo.drift?'The new idea is taking over. Separate the CEO’s request from what the team can safely ship.':'Dashboard design is taking over. Bring the room back to what can safely ship on Friday.';
- el('feedback').hidden=end||!!surprise||!!s.pending||!(s.log.length||s.feedbackOverride);
- el('feedback').textContent=s.feedbackOverride||s.log.at(-1)||'';
- const actions=el('actions');
- actions.replaceChildren();
- if(end){
-  el('turn-title').textContent=pass?'The room has a clear next step.':s.close?'The close was clear. The discussion needs work.':'The meeting ended without a clear handover.';
-  el('speaker').textContent=pass?'You moved the decision forward without promising more than the team could verify.':!s.close?'A pass needs a decision or explicit hold, a named owner and a deadline.':'Try keeping the agenda on track and getting the missing evidence into the room.';
-  const list=document.createElement('ol');list.className='notes';
-  for(const note of s.log){const li=document.createElement('li');li.textContent=note;list.append(li);}
-  const bonus=document.createElement('p');bonus.className='flash';bonus.textContent='CEO bonus: +'+s.ceo.bonus+' · '+s.ceo.note;
-  const btn=document.createElement('button');btn.type='button';btn.className='replay';btn.textContent='Try the meeting again';btn.onclick=()=>{s=initial();render(true)};
-  actions.append(list,bonus,btn);
- } else if(surprise){
-  el('turn-title').textContent=s.ceo.answer===null?'The CEO bursts in':'The CEO wants an answer';
-  el('speaker').innerHTML='<div class="person" style="--accent:var(--gold)"><span class="avatar" aria-hidden="true">CEO</span><div><strong>CEO</strong><div class="role">Unscheduled visitor</div><blockquote>“'+surprise.say+'”</blockquote></div></div>';
-  if(surprise.you){
-   const yours=document.createElement('div');yours.className='your-turn';
-   const name=document.createElement('span');name.className='small';name.textContent='You said';
-   const line=document.createElement('span');line.textContent=surprise.you;
-   yours.append(name,line);el('speaker').prepend(yours);
-  }
-  const label=document.createElement('p');label.className='small section';label.textContent='What do you say?';actions.append(label);
-  const group=document.createElement('div');group.className='choices';actions.append(group);
-  surprise.choices.forEach((line,i)=>{
-   const b=document.createElement('button');b.className='choice';b.type='button';b.textContent=line;b.onclick=()=>ceoReply(i);group.append(b);
-  });
- } else{
-  const r=rounds[s.i]();
-  const f=s.pending?follow[s.i][s.pending.index]:null;
-  el('turn-title').textContent=f?people[r.who][1].split(' ')[0]+' responds':r.title;
-  const [initials,name,role,color]=people[r.who];
-  el('speaker').innerHTML='<div class="person" style="--accent:'+color+'"><span class="avatar" aria-hidden="true">'+initials+'</span><div><strong>'+name+'</strong><div class="role">'+role+'</div><blockquote>“'+(f?f.say:r.say)+'”</blockquote></div></div>';
-  if(f){
-   const yours=document.createElement('div');yours.className='your-turn';
-   const name=document.createElement('span');name.className='small';name.textContent='You said';
-   const line=document.createElement('span');line.textContent=s.pending.c.line;
-   yours.append(name,line);
-   el('speaker').prepend(yours);
-  }
-  const label=document.createElement('p');label.className='small section';label.textContent=f?'How do you respond?':'What do you say?';actions.append(label);
-  const group=document.createElement('div');group.className='choices';actions.append(group);
-  (f?f.replies:r.choices).forEach((c,i)=>{
-   const b=document.createElement('button');b.className='choice';b.type='button';
-   const key=document.createElement('span');key.className='key';key.setAttribute('aria-hidden','true');key.textContent='0'+(i+1);
-   const line=document.createElement('span');line.textContent=c.line;b.append(key,line);b.onclick=()=>f?reply(i):take(i);group.append(b);
-  });
- }
- if(focus)el('turn-title').focus({preventScroll:true});
-}
-render();
-</script>
+<script src="levels.js?v=20261210-levels1"></script>
+<script src="game.js?v=20261210-levels1"></script>
+<script src="campaign.js?v=20261210-levels1"></script>
 </body></html>

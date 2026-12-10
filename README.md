@@ -6,7 +6,7 @@ Play the collection: https://codedfemale-dev.github.io/coded-female-games/
 
 | Game | What you practise | Play |
 | --- | --- | --- |
-| Keep the Room | Agenda drift, stakeholder pushback, evidence and clear meeting decisions | [Play](https://codedfemale-dev.github.io/coded-female-games/keep-the-room/) |
+| Keep the Room | Six progressively harder meetings covering agenda drift, capacity, evidence, release holds and decision ownership | [Play](https://codedfemale-dev.github.io/coded-female-games/keep-the-room/) |
 | The Project Floor | Multi-agent roles, context, handoffs, CEO questions, revisions and human approval in an AI programme | [Play](https://codedfemale-dev.github.io/coded-female-games/project-floor/) |
 | Release Manager: Ship Happens | Team hiring, release planning, MoSCoW, RICE and consequences across six releases | [Play](https://codedfemale-dev.github.io/coded-female-games/release-manager/) |
 | Product Quest | Stakeholder pitches, trade-offs and resource management in a retro RPG | [Play](https://codedfemale-dev.github.io/coded-female-games/product-quest/) |
