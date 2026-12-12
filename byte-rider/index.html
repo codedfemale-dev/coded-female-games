@@ -30,6 +30,11 @@ canvas{background:#061016}
 .brand svg path:first-child{stroke:#82ecf3}.brand svg path+path{stroke:#ff7523}.tools button,kbd{background:#111c21;border:1px solid #324448;border-radius:3px}
 footer,footer a,#help{color:#bccdd0}#touch button:first-child{background:#10262d;border:1px solid #72cdd5;color:#abf8ff;box-shadow:none;border-radius:2px}#touch button+button{font:900 15px system-ui}
 @media(max-width:750px){.tag,.best{font-size:2.2cqw}.go{font-size:3.2cqw}.logo{top:24%}#start{top:63%}}
+#touch button{transition:filter .08s; -webkit-touch-callout:none}
+#touch button.down{filter:brightness(1.65);outline:2px solid #fff;outline-offset:2px}
+#stage{-webkit-touch-callout:none}
+@media(max-height:550px) and (orientation:landscape){#touch button{min-height:48px;width:26%}}
+@media(pointer:coarse){body{overscroll-behavior:none}}
 </style></head>
 <body><main>
 <nav><a class="brand" href="https://codedfemale.com"><svg viewBox="0 0 38 28" fill="none" stroke-width="4"><path stroke="#ffd65a" d="M11 5 3 14l8 9M27 5l8 9-8 9"/><path stroke="#ff6e8c" d="m23 1-8 26"/></svg>Coded Female <em>ARCADE</em></a>
@@ -40,8 +45,8 @@ footer,footer a,#help{color:#bccdd0}#touch button:first-child{background:#10262d
 <div id="modal" role="dialog" aria-labelledby="head" hidden><small>BYTE RIDER &nbsp; / &nbsp; NIGHT RUN</small><h2 id="head"></h2><div id="summary"></div><button id="again" class="go"></button><button id="small">Title screen</button></div>
 <button hidden id="quick" aria-label="Pause race">Ⅱ</button></div>
 <div id="touch"><button id="jump">↑ &nbsp; JUMP</button><button id="boost">» &nbsp; BOOST</button></div>
-<footer><div class="controls"><kbd>Space</kbd> Jump <kbd>Shift</kbd> Boost <kbd>P</kbd> Pause <kbd>R</kbd> Restart</div><a href="https://codedfemale-dev.github.io/coded-female-games/">← Back to Arcade</a></footer>
-<div id="help">Beat the Vex patrol drone in 45 seconds. Your hover car accelerates automatically. Jump over red barriers, collect <b>8 energy cells</b> per boost and ride over <span>cyan arrows</span> for a speed burst.</div>
+<footer><div class="controls"><kbd>Space / ↑</kbd> Jump <kbd>Shift / →</kbd> Boost <kbd>P</kbd> Pause <kbd>R</kbd> Restart</div><a href="https://codedfemale-dev.github.io/coded-female-games/">← Back to Arcade</a></footer>
+<div id="help">Beat Vex in 45 seconds. Tap for a quick jump or hold to stay up longer. Hold boost to spend <b>energy cells</b>. Ride over <span>cyan arrows</span> for free speed. On touchscreens, press the left half to jump or the right half to boost.</div>
 </main>
 <script>
 'use strict';
@@ -57,7 +62,7 @@ let seed=55;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 const crop=[12,85,1050,262];
 const city=new Image(),car=new Image();
 city.src='harbour.webp';car.src='interceptor.webp';
-c.scale(2,2);c.imageSmoothingQuality='high';
+c.scale(2,2);c.imageSmoothingQuality='medium';
 const drops=Array.from({length:245},()=>[rand()*640,rand()*290,rand()*1.7+.35]);
 function sky(cam,t){
  c.drawImage(city,-12-cam*.009,-4,606,281);
@@ -106,9 +111,16 @@ function tone(n,d=.12,delay=0,type='triangle'){
 }
 function soundSwitch(){sound=!sound;if(sound){try{ctx??=new AudioContext();ctx.resume();tone(523);tone(784,.2,.1)}catch{sound=false}}
  $('#sound').setAttribute('aria-pressed',sound);$('#sound span').textContent=sound?'Sound on':'Sound off';$('#waves').setAttribute('d',sound?'M16 8q4 4 0 8m3-11q7 7 0 14':'m16 9 6 6m-6 0 6-6')}
+const held={jump:new Set(),boost:new Set()};
+let lift=0,boostTap=0,padTime=0;
+function releaseAll(){
+ for(const action in held){held[action].clear();$('#'+action).classList.remove('down')}
+ queue=boostTap=0
+}
 function reset(){
+ releaseAll();lift=padTime=0;
  if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
- x=v=vy=time=sparks=burst=hurt=jumps=queue=flashTime=0;power=2;y=ground(0);clock=2.4;particles=[];items=[];walls=[];pads=[];
+ x=v=vy=time=sparks=burst=hurt=jumps=queue=flashTime=0;power=2;y=ground(0);clock=1.8;particles=[];items=[];walls=[];pads=[];
  for(let i=0;i<16;i++){
  let start=400+i*650;
  pads.push({x:start+320});
@@ -127,6 +139,7 @@ function screen(){
  if(mode==='done'||mode==='pause')$('#again').focus({preventScroll:true});
 }
 function end(){
+ releaseAll();
  mode='done';let win=time<target,pb=!best||time<best;
  if(pb){best=time;try{localStorage.byteRiderNightBest=best}catch{}}
  $('#head').textContent=win?'ESCAPED':'INTERCEPTED';
@@ -134,25 +147,50 @@ function end(){
  $('#again').textContent='RACE AGAIN  ↻';screen();[392,523,659,win?1047:523].forEach((n,i)=>tone(n,.34,.12*i))
 }
 let before;
-function pause(){if(mode==='pause'){document.activeElement.blur();mode=before;screen()}else if(mode==='run'||mode==='count'){before=mode;mode='pause';screen()}}
-function jump(){if(mode==='run')queue=.14}
-function notify(s){flash=s;flashTime=.8}
-function boost(){if(mode!=='run')return;if(burst>.1){notify('BOOST ACTIVE');return}if(power<1){notify('COLLECT CELLS');return}power-=1;burst=1.22;v=max(v,320);tone(330);tone(660,.3,.07);notify(['OVERDRIVE','BOOST ENGAGED','FULL THRUST'][sparks%3])}
+function pause(){if(mode==='pause'){document.activeElement.blur();mode=before;screen()}else if(mode==='run'||mode==='count'){releaseAll();before=mode;mode='pause';screen()}}
+function jump(){if(mode==='run'||(mode==='count'&&clock<.28))queue=.2}
+function notify(s){flash=s;flashTime=.55}
+function boost(){
+ if(mode!=='run'&&mode!=='count')return;
+ if(power<=0&&mode==='run'){notify('COLLECT CELLS');return}
+ boostTap=.36
+}
 function bits(X,Y,color,n){for(let i=0;i<n;i++)particles.push({x:X,y:Y,vx:-rand()*120,vy:rand()*145-110,life:.15+rand()*.25,color})}
 function step(){
- if(mode==='count'){let last=Math.ceil(clock/.8);clock-=dt;if(clock<=0){mode='run';screen();tone(880,.4);notify('GO')}else if(last!==Math.ceil(clock/.8))tone(400);return}
+ if(mode==='count'){let last=Math.ceil(clock/.6);clock-=dt;if(clock<=0){mode='run';screen();tone(880,.4);notify('GO')}else if(last!==Math.ceil(clock/.6))tone(400);return}
  if(mode!=='run')return;
- if(sound&&f(time*6)!==f((time+dt)*6)){let k=f(time*6)%48,n=[55,41.2,49,36.7][f(k/12)];if(k%3===0)tone(n*(k%6?2:1),.42);if(k%12===2)tone(n*4,.68);if(k%6===4)tone(n*3,.18)}time+=dt;flashTime-=dt;hurt-=dt;burst-=dt;
- let base=ground(x),on=y>=base-.05&&vy>=0;
- if(queue>0&&on){vy=-340;queue=0;on=false;jumps++;tone(440);tone(600,.14,.055);bits(x,y,white,6)}
- queue-=dt;
- let limit=burst>0?345:224+(on?slope(x)*100:0);
- v+=min(limit-v,dt*166)>0?min(limit-v,dt*166):max(limit-v,-dt*125);
+ if(sound&&f(time*6)!==f((time+dt)*6)){let k=f(time*6)%48,n=[55,41.2,49,36.7][f(k/12)];if(k%3===0)tone(n*(k%6?2:1),.42);if(k%12===2)tone(n*4,.68);if(k%6===4)tone(n*3,.18)}time+=dt;flashTime-=dt;hurt-=dt;padTime=max(0,padTime-dt);
+ // Pressing during a pad keeps the boost ready without charging for free speed.
+ let powered=padTime<=0&&power>0&&(boostTap>0||held.boost.size>0);
+ if(powered){
+  power=max(0,power-dt/1.22);
+  boostTap=max(0,boostTap-dt);
+  if(burst<=0){tone(330);tone(660,.2,.05)}
+ }else if(power<=0)boostTap=0;
+ burst=powered||padTime>0?1:0;
+ // Vertical movement is relative to the road, so hills never swallow a jump.
+ if(queue>0&&lift<=0){
+  vy=-425;queue=0;jumps++;tone(440);tone(600,.14,.055);bits(x,y,white,6)
+ }
+ queue=max(0,queue-dt);
+ let limit=burst?345:224+(lift===0?slope(x)*84:0);
+ v+=min(dt*(burst?980:time<.5?365:185),max(limit-v,-dt*205));
  x+=v*dt;let floor=ground(x);
- if(on)y=floor;else{vy+=990*dt;y+=vy*dt;if(y>=floor){y=floor;vy=0;bits(x,y,white,4)}}
- let air=floor-y;
- for(let p of pads)if(!p.used&&x>=p.x-14&&x<=p.x+14&&air<6){p.used=true;burst=max(burst,.33);v=max(275,v);tone(780);bits(x,y,mint,9)}
- for(let w of walls)if(!w.used&&Math.abs(x-w.x)<16&&air<17){w.used=true;v=45;burst=0;hurt=.58;tone(95,.32,0,'sawtooth');bits(x,y-6,'#ff8860',14);notify('IMPACT')}
+ if(vy!==0||lift>0){
+  vy+=(held.jump.size&&vy<0?1370:1770)*dt;
+  lift-=vy*dt;
+  if(lift<=0){lift=vy=0;bits(x,floor,white,4)}
+ }
+ y=floor-lift;
+ for(let p of pads)if(!p.used&&x>=p.x-16&&x<=p.x+16&&lift<8){
+  p.used=true;padTime=.36;burst=1;v=max(265,v);tone(780);bits(x,y,mint,9)
+ }
+ for(let w of walls)if(!w.used&&x>=w.x-16&&x<w.x+15){
+  if(lift>=14||vy<0){w.used=true;continue}
+  // Grace until the centre crosses the marker.
+  if(x<w.x)continue;
+  w.used=true;v=65;burst=padTime=boostTap=0;hurt=.32;tone(95,.22,0,'sawtooth');bits(x,y-6,'#ff8860',14);notify('IMPACT')
+ }
  for(let k of items)if(!k.used&&Math.abs(x-k.x)<15&&Math.abs(y-12-k.y)<22){k.used=true;sparks++;power=min(3,power+.125);tone([659,784,988,1175][sparks%4]);bits(k.x,k.y,yellow,5)}
  if(burst>0)bits(x-10,y-6,rand()>.5?mint:white,1);
  for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);
@@ -203,33 +241,60 @@ function world(){
  if(rx-cam>-25&&rx-cam<505)drone(rx-cam,ry-6-max(0,1-(dist/80)**2)*52);
  for(let p of particles)box(p.x-cam,p.y,2,2,p.color);
  let above=ground(x)-y;oval(94,ground(x)+2,17,2,'#25154188');
- if(hurt>0)c.globalAlpha=.55+.4*sin(hurt*35);racer(94,y,above>1?vy*.00085:Math.atan(slope(x)),above);c.globalAlpha=1;
+ if(hurt>0)c.globalAlpha=.55+.4*sin(hurt*35);racer(94,y,Math.atan(slope(x))*(1-min(1,above/26))+vy*.00045*min(1,above/26),above);c.globalAlpha=1;
  if(burst>0)for(let i=0;i<13;i++)box(480-(time*730+i*73)%540,48+(i*53)%194,28,1,'#76f6fa66');
  rain(cam,time);box(0,0,480,34,'#060e10ea');txt(time.toFixed(2)+'s',12,22,15);spark(96,17,t);txt(String(sparks).padStart(2,'0'),107,22,13,yellow);
  box(151,15,162,4,'#36565a');box(151,15,162*x/finish,4,mint);box(149+162*rx/finish,9,5,7,'#47eaff');box(148+162*x/finish,17,7,7,'#ff8831');
- txt(x>=rx?'1st':'2nd',327,22,14,white);txt('BOOST',376,21,10,mint);
+ txt(x>=rx?'1st':'2nd',327,22,14,white);txt(burst?'»»»':'BOOST',376,21,10,burst?white:mint);
  for(let i=0;i<3;i++){box(411+i*20,11,17,12,'#2a393d');box(411+i*20,11,17*min(1,max(0,power-i)),12,mint)}
  if(mode==='run'&&time>1.5&&Math.abs(rx-x)>315&&flashTime<=0){let lead=x-rx;txt(lead>0?'AHEAD':'BEHIND',240,48,10,purple,'center');txt(lead>0?'AHEAD':'BEHIND',240,47,10,white,'center')}
- if(mode==='count'||flashTime>0){let s=mode==='count'?Math.ceil(clock/.8):flash;let size=mode==='count'?48:16;txt(s,241,98,size,purple,'center');txt(s,240,96,size,yellow,'center')}
+ if(mode==='count'||flashTime>0){let s=mode==='count'?Math.ceil(clock/.6):flash;let size=mode==='count'?48:16;txt(s,241,98,size,purple,'center');txt(s,240,96,size,yellow,'center')}
 }
 $('#start').onclick=reset;$('#pause').onclick=pause;$('#quick').onclick=pause;
 $('#again').onclick=()=>mode==='pause'?pause():reset();$('#small').onclick=()=>{mode='intro';screen()};
 $('#sound').onclick=soundSwitch;
 if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
-for(let [id,fn] of [['#jump',jump],['#boost',boost]])$(id).onpointerdown=e=>{e.preventDefault();if(mode==='intro')reset();else fn()};
-$('canvas').onpointerdown=e=>{if(mode==='run'){if(e.offsetX<$('canvas').clientWidth*.68)jump();else boost()}};
+function press(action,id){
+ if(mode!=='run'&&mode!=='count')return;
+ held[action].add(id);
+ $('#'+action).classList.add('down');
+ if(action==='jump')jump();else boost()
+}
+function release(id){
+ for(let action in held)if(held[action].delete(id)&&!held[action].size)$('#'+action).classList.remove('down')
+}
+for(const el of [$('#jump'),$('#boost'),$('canvas')]){
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  e.preventDefault();
+  if(mode==='intro'){if(!$('#start').disabled)reset();return}
+  let r=el.getBoundingClientRect();
+  const action=el.id||(e.clientX-r.left<r.width/2?'jump':'boost');
+  el.setPointerCapture(e.pointerId);press(action,e.pointerId)
+ });
+ el.onlostpointercapture=e=>release(e.pointerId);
+ el.oncontextmenu=e=>e.preventDefault();
+ if(el.id)el.onclick=e=>{if(e.detail===0){if(mode==='intro')reset();else{press(el.id,'click');release('click')}}}
+}
+for(let name of ['pointerup','pointercancel'])addEventListener(name,e=>release(e.pointerId));
+const keys={Space:'jump',ArrowUp:'jump',KeyW:'jump',KeyZ:'jump',ShiftLeft:'boost',ShiftRight:'boost',KeyX:'boost',ArrowRight:'boost',KeyD:'boost'};
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
- if(e.repeat){if(['Space','ArrowUp'].includes(e.code))e.preventDefault();return}
- let k=e.code;
- if(['Space','Enter'].includes(k)&&e.target.matches('button,a')&&e.target.matches(':focus-visible')&&mode!=='run')return;
- if(['Space','ArrowUp','ShiftLeft','ShiftRight','KeyX','KeyP','KeyR','Enter','Escape'].includes(k))e.preventDefault();
+ const k=e.code,action=keys[k];
+ if(!action&&!['KeyR','KeyP','Escape','Enter'].includes(k))return;
+ if((k==='Enter'||k==='Space')&&e.target.matches('button,a')&&e.target.matches(':focus-visible')&&mode!=='run')return;
+ e.preventDefault();if(e.repeat)return;
  if(k==='KeyP'||k==='Escape')pause();
  else if(k==='KeyR')reset();
- else if(k==='Space'||k==='Enter'||k==='ArrowUp'){if(mode==='intro'||mode==='done')reset();else if(mode==='pause')pause();else jump()}
- else if(k==='KeyX'||k.startsWith('Shift'))boost()
+ else if(action==='jump'||k==='Enter'){
+  if(mode==='intro'||mode==='done'){if(!$('#start').disabled)reset()}
+  else if(mode==='pause')pause();
+  else press('jump',k)
+ }else if(action)press(action,k)
 });
+addEventListener('keyup',e=>release(e.code));
+addEventListener('blur',releaseAll);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&['count','run'].includes(mode))pause()});
 let previous=0,acc=0;
 function frame(now){let elapsed=min(.08,(now-previous)/1000);previous=now;t+=elapsed;acc+=elapsed;while(acc>=dt){step();acc-=dt}
