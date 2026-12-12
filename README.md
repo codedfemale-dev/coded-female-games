@@ -1,11 +1,12 @@
 # Coded Female learning games
 
-Eighteen browser games together in one repository, including shared-engine learning challenges, standalone games and The Project Floor’s AI programme simulation. All content uses fictional organisations and curated feedback. No live AI service or accounts are needed.
+Nineteen browser games together in one repository, including shared-engine learning challenges, standalone games and The Project Floor’s AI programme simulation. All content uses fictional organisations and curated feedback. No live AI service or accounts are needed.
 
 Play the collection: https://codedfemale-dev.github.io/coded-female-games/
 
 | Game | What you practise | Play |
 | --- | --- | --- |
+| Byte Rider | Timing jumps and managing boosts in a short hover-car race | [Play](https://codedfemale-dev.github.io/coded-female-games/byte-rider/) |
 | Keep the Room | Six progressively harder meetings covering agenda drift, capacity, evidence, release holds and decision ownership | [Play](https://codedfemale-dev.github.io/coded-female-games/keep-the-room/) |
 | The Project Floor | Multi-agent roles, context, handoffs, CEO questions, revisions and human approval in an AI programme | [Play](https://codedfemale-dev.github.io/coded-female-games/project-floor/) |
 | Release Manager: Ship Happens | Team hiring, release planning, MoSCoW, RICE and consequences across six releases | [Play](https://codedfemale-dev.github.io/coded-female-games/release-manager/) |
