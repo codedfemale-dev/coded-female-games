@@ -40,13 +40,13 @@ footer,footer a,#help{color:#bccdd0}#touch button:first-child{background:#10262d
 <nav><a class="brand" href="https://codedfemale.com"><svg viewBox="0 0 38 28" fill="none" stroke-width="4"><path stroke="#ffd65a" d="M11 5 3 14l8 9M27 5l8 9-8 9"/><path stroke="#ff6e8c" d="m23 1-8 26"/></svg>Coded Female <em>ARCADE</em></a>
 <div class="tools"><button id="sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="m16 9 6 6m-6 0 6-6"/></svg><span>Sound off</span></button><button id="pause" hidden aria-label="Pause">Ⅱ</button><button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></nav>
 <div id="stage">
-<canvas width="960" height="540" aria-label="Byte Rider. Race the drone Vex across the docks. You move automatically. Press Space or Up to jump and Right to boost."></canvas>
+<canvas width="960" height="540" aria-label="Byte Rider. Outrun Vex across the docks in 45 seconds. You move automatically. Press Space or Up to jump and Right to boost."></canvas>
 <div id="intro"><div class="tag">SECTOR 09 &nbsp; // &nbsp; NIGHT RUN</div><div class="logo">BYTE<b>RIDER</b></div><button id="start" class="go">START RUN &nbsp; ▶</button><div class="best"></div></div>
 <div id="modal" role="dialog" aria-labelledby="head" hidden><small>BYTE RIDER &nbsp; / &nbsp; NIGHT RUN</small><h2 id="head"></h2><div id="summary"></div><button id="again" class="go"></button><button id="small">Title screen</button></div>
 <button hidden id="quick" aria-label="Pause race">Ⅱ</button></div>
 <div id="touch"><button id="jump">↑ &nbsp; JUMP</button><button id="boost">» &nbsp; BOOST</button></div>
 <footer><div class="controls"><kbd>Space / ↑</kbd> Jump <kbd>→ / Shift</kbd> Boost <kbd>P</kbd> Pause <kbd>R</kbd> Restart</div><a href="https://codedfemale-dev.github.io/coded-female-games/">← Back to Arcade</a></footer>
-<div id="help">The car moves and picks up speed automatically. Press <b>Space or ↑</b> to jump. Hold for a higher jump. Press <b>→</b> to boost using energy cells. Ride over <span>cyan arrows</span> for free speed. On touchscreens, press the left half to jump or the right half to boost.</div>
+<div id="help">Outrun Vex in <b>45 seconds</b>. Your car drives itself. Jump red barriers with <b>Space or ↑</b>. Hit one and Vex closes in. Boost with <span>→</span> to widen the gap. On touchscreens, tap left to jump or right to boost.</div>
 </main>
 <script>
 'use strict';
@@ -62,11 +62,18 @@ let seed=55;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 const crop=[12,85,1050,262];
 const city=new Image(),car=new Image();
 city.src='harbour.webp';car.src='interceptor.webp';
-c.scale(2,2);c.imageSmoothingQuality='medium';
+c.scale(2,2);c.imageSmoothingQuality='low';
 const drops=Array.from({length:245},()=>[rand()*640,rand()*290,rand()*1.7+.35]);
+let backdrop,smallCar;
+function cacheArt(){
+ backdrop=document.createElement('canvas');backdrop.width=1212;backdrop.height=562;
+ const b=backdrop.getContext('2d');b.imageSmoothingQuality='high';b.drawImage(city,0,0,1212,562);
+ const tint=b.createLinearGradient(0,0,0,562);['#00071316','#00030e05','#03121c98'].forEach((a,i)=>tint.addColorStop(i/2,a));b.fillStyle=tint;b.fillRect(0,0,1212,562);
+ smallCar=document.createElement('canvas');smallCar.width=112;smallCar.height=28;
+ const carCtx=smallCar.getContext('2d');carCtx.imageSmoothingQuality='high';carCtx.drawImage(car,...crop,0,0,112,28)
+}
 function sky(cam,t){
- c.drawImage(city,-12-cam*.009,-4,606,281);
- box(0,0,480,270,grad(0,270,'#00071316','#00030e05','#03121c98'));
+ if(!backdrop)cacheArt();c.drawImage(backdrop,-12-cam*.009,-4,606,281);
  if(mode==='intro')return;
  let offset=((cam*.48)%294+294)%294;
  for(let i=-1;i<3;i++){
@@ -81,7 +88,7 @@ function rain(cam,t){
  c.save();c.strokeStyle='#c5e6eb42';c.lineWidth=.38;c.beginPath();
  for(let [a,b,s] of drops){
  let X=545-((a+cam*.64+t*53*s+640)%640),Y=(b+t*119*s)%290;
- c.moveTo(X,Y);c.lineTo(X-(cam>0?8:2)*s,Y+5*s)
+ c.moveTo(X,Y);c.lineTo(X-(mode==='intro'?2:8)*s,Y+5*s)
  }
  c.stroke();c.restore()
 }
@@ -92,17 +99,51 @@ function vehicle(X,Y,w,a,jet){
  poly(beam,r*.65,-h*.36,2.1*r,-h*.52,2.1*r,h*.18,r*.65,-h*.31);
  let exhaust=c.createLinearGradient(-r*2,0,-r*.8,0);exhaust.addColorStop(0,'#ff461300');exhaust.addColorStop(1,jet?'#8fffff':'#ff6421');
  for(let i=0;i<3;i++){let p=-h*(.25+i*.14);poly(exhaust,-r*.8,p,-r*(jet?3.5:1.6)-3*sin(t*33+i),p+1,-r*.8,p+h*.09)}
- c.drawImage(car,...crop,-r,-h,w,h);
+ if(w===56)c.drawImage(smallCar,-28,-14,56,14);else c.drawImage(car,...crop,-r,-h,w,h);
  c.restore()
 }
-function racer(X,Y,a,air){vehicle(X,Y-4+sin(time*9)*.8,56,a,burst>0)}
-function drone(X,Y){
- c.save();c.translate(X,Y-30+sin(time*9)*2);
- for(let i of [-1,1]){box(i*12-6,-6,12,2,'#8effff');box(i*12-4,-4,8,5,'#09212a');box(i*12-2,1,4,2,mint)}
- poly('#071316',-13,-6,9,-7,15,-2,11,6,-6,6,-13,0);poly('#617883',-12,-6,9,-7,13,-4,-8,-2);
- box(2,-2,10,3,'#23dfee');box(5,-1,6,1,white);box(-15,-2,6,2,'#ff5031');box(-11,-21,22,10,'#071215cc');txt('VEX',0,-13,8,'#acfaff','center');c.restore()
+// Render the patrol craft once. Its thruster and tracking light move independently.
+function makeHunter(){
+ const body=document.createElement('canvas');body.width=240;body.height=112;
+ const g=body.getContext('2d');g.scale(3,3);g.translate(39,19);
+ function hull(col,...p){
+  g.fillStyle=col;g.beginPath();g.moveTo(p[0],p[1]);
+  for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+  g.closePath();g.fill();g.strokeStyle='#060d13';g.lineWidth=.6;g.stroke()
+ }
+ hull('#253a42',-22,-3,-34,-16,-26,-16,-10,-5,6,-7,20,-1,10,9,-25,6);
+ hull('#819397',-31,-15,-27,-15,-14,-6,-20,-6);
+ hull('#131d25',-28,-8,-5,-8,1,-12,14,-11,27,-4,35,0,30,6,10,9,-22,6);
+ hull('#4f626b',-25,-7,-4,-7,2,-11,13,-10,24,-5,9,-5,4,-3,-18,-3);
+ hull('#b44631',4,-10,13,-10,23,-5,10,-5);
+ hull('#050c11',-31,-5,3,-5,13,0,5,7,-29,7);
+ hull('#374953',-26,-4,1,-4,7,-1,-12,1,-25,1);
+ hull('#142329',-11,2,8,1,-7,13,-22,13);
+ hull('#93abb2',-4,3,5,2,-8,11,-13,11);
+ hull('#ac3624',-20,12,-15,8,-10,8,-14,12);
+ hull('#d28d62',15,-4,23,-4,33,0,27,0);
+ hull('#0a1118',15,6,26,5,24,10,17,11);
+ g.fillStyle='#ebede8';g.font='900 5px monospace';g.fillText('VEX',-20,-.1);
+ g.shadowBlur=8;g.shadowColor='#ff3017';g.fillStyle='#ff321c';g.fillRect(16,1,16,2);g.fillRect(17,8,7,2);
+ for(let i=-1;i<2;i++)g.fillRect(-32,3*i,4,2);
+ g.fillStyle='#fff3c4';g.fillRect(22,1,8,.7);g.fillRect(18,9,5,1);
+ return body
 }
-const finish=10800, target=45,dt=1/120,ground=x=>208+4*sin(x/235)+2*cos(x/145),slope=x=>(ground(x+1)-ground(x-1))/2;
+const hunter=makeHunter(),lane=151;
+function pursuit(cam,now,gap){
+ let X=lane-57-gap*.68,Y=ground(cam+X)-49+sin(now*2.6)*2.5;
+ let ax=X+18,ay=Y+9,bx=lane-10+sin(now*3)*9;
+ let beam=c.createLinearGradient(ax,ay,bx,208);
+ beam.addColorStop(0,'#ff45159c');beam.addColorStop(1,gap<25?'#ff421a50':'#ff421a0a');
+ poly(beam,ax,ay,ax+6,ay,bx+17,208,bx-18,208);
+ c.save();c.translate(X,Y);c.rotate(.035*sin(now*2.6));
+ const plume=c.createLinearGradient(-57,0,-27,0);
+ plume.addColorStop(0,'#ff360000');plume.addColorStop(1,'#ff6f34');
+ for(let i=-1;i<=1;i++)poly(plume,-29,i*3,-54+sin(now*18+i)*3,i*3,-29,i*3+2);
+ c.drawImage(hunter,-39,-19,80,112/3);c.restore();
+}
+const finish=10800, target=45,dt=1/120,ground=()=>208,slope=()=>0;
+let gap=82,contact=0;
 let mode='intro',time=0,t=0,x=0,y=0,v=0,vy=0,power=0,sparks=0,burst=0,hurt=0,jumps=0,pads=[],items=[],walls=[],particles=[],best=0,clock=0,queue=0,flash='',flashTime=0,ctx,sound=false;
 try{best=+localStorage.byteRiderNightBest||0}catch{}
 function tone(n,d=.12,delay=0,type='triangle'){
@@ -118,7 +159,7 @@ function releaseAll(){
  queue=boostTap=0
 }
 function reset(){
- releaseAll();lift=padTime=0;
+ releaseAll();lift=padTime=contact=0;gap=82;acc=0;
  if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
  x=v=vy=time=sparks=burst=hurt=jumps=queue=flashTime=0;power=2;y=ground(0);clock=1.8;particles=[];items=[];walls=[];pads=[];
  for(let i=0;i<16;i++){
@@ -140,10 +181,10 @@ function screen(){
 }
 function end(){
  releaseAll();
- mode='done';let win=time<target,pb=!best||time<best;
+ mode='done';let win=gap>0&&x>=finish&&time<target,pb=win&&(!best||time<best);
  if(pb){best=time;try{localStorage.byteRiderNightBest=best}catch{}}
  $('#head').textContent=win?'ESCAPED':'INTERCEPTED';
- $('#summary').textContent=(win?'1st':'2nd')+'   /   You  '+time.toFixed(2)+' s   /   Vex  45.00 s\n'+sparks+' cells   ·   '+(pb?'New best!':'Best  '+best.toFixed(2)+' s');
+ $('#summary').textContent=(win?'Escaped in '+time.toFixed(2)+' s':gap<=0?'Vex caught you. Jump the red barriers.':'Time ran out. Boost on the straights.')+'\n'+sparks+' cells   ·   '+(pb?'New best!':best?'Best  '+best.toFixed(2)+' s':Math.floor(100*x/finish)+'% complete');
  $('#again').textContent='RACE AGAIN  ↻';screen();[392,523,659,win?1047:523].forEach((n,i)=>tone(n,.34,.12*i))
 }
 let before;
@@ -161,7 +202,7 @@ function step(){
  if(mode!=='run')return;
  if(sound&&f(time*6)!==f((time+dt)*6)){let k=f(time*6)%48,n=[55,41.2,49,36.7][f(k/12)];if(k%3===0)tone(n*(k%6?2:1),.42);if(k%12===2)tone(n*4,.68);if(k%6===4)tone(n*3,.18)}time+=dt;flashTime-=dt;hurt-=dt;padTime=max(0,padTime-dt);
  // Pressing during a pad keeps the boost ready without charging for free speed.
- let powered=hurt<=0&&padTime<=0&&power>0&&(boostTap>0||held.boost.size>0);
+ let powered=padTime<=0&&power>0&&(boostTap>0||held.boost.size>0);
  if(powered){
   power=max(0,power-dt/1.22);
   boostTap=max(0,boostTap-dt);
@@ -174,10 +215,13 @@ function step(){
  }
  queue=max(0,queue-dt);
  // Automatic forward pace is independent of road angle, keys and battery.
- const pace=210+min(57,time*1.32);
- const targetSpeed=hurt>0?pace*.58:powered?350:padTime>0?pace+58:pace;
- const response=hurt>0?14:powered?13:padTime>0?10:7;
+ const pace=210+min(60,time*1.48);
+ const targetSpeed=powered?350:padTime>0?pace+36:pace;
+ const response=powered?10:padTime>0?6:5;
  v+=(targetSpeed-v)*(1-Math.exp(-response*dt));
+ // Hits cost distance to the hunter instead of jolting the camera.
+ contact=max(0,contact-dt);
+ gap=min(100,max(0,gap+dt*((powered?21:padTime>0?5:-.7)-(contact>0?32:0))));
  x+=v*dt;let floor=ground(x);
  if(vy!==0||lift>0){
   vy+=(held.jump.size&&vy<0?1370:1770)*dt;
@@ -192,29 +236,23 @@ function step(){
   if(lift>=14||vy<0){w.used=true;continue}
   // Grace until the centre crosses the marker.
   if(x<w.x)continue;
-  w.used=true;burst=padTime=boostTap=0;hurt=.57;tone(95,.22,0,'sawtooth');bits(x,y-6,'#ff8860',14);notify('IMPACT')
+  w.used=true;contact=.66;hurt=.35;tone(95,.22,0,'sawtooth');bits(x,y-6,'#ff8860',14);notify('VEX CLOSING')
  }
  for(let k of items)if(!k.used&&Math.abs(x-k.x)<15&&Math.abs(y-12-k.y)<22){k.used=true;sparks++;power=min(3,power+.125);tone([659,784,988,1175][sparks%4]);bits(k.x,k.y,yellow,5)}
  if(burst>0)bits(x-10,y-6,rand()>.5?mint:white,1);
  for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);
+ if(gap<=0){end();return}
  if(x>=finish){time-=(x-finish)/v;x=finish;end()}
 }
 function road(cam){
- let n=cam,path=new Path2D();
- for(let i=-2;i<=482;i+=2)path.lineTo(i,ground(n+i));
- let fill=new Path2D(path);fill.lineTo(482,275);fill.lineTo(-2,275);fill.closePath();
- c.fillStyle='#05090a';c.fill(fill);
- c.save();c.clip(fill);
- for(let i=-100-((n%78)+78)%78;i<520;i+=78){
- let X=i,Y=ground(n+i);
- line(X,Y+7,X+46,Y+72,'#18242b',5);line(X+78,ground(n+i+78)+8,X+46,Y+72,'#18242b',5);
- line(X,Y+7,X+46,Y+72,'#485356',.75);
- box(X+7,Y+22,3,59,'#0d171d')
+ // Flat road and subpixel scrolling keep the chassis locked to its lane.
+ box(0,208,480,62,'#05090a');box(0,208,480,20,'#101c21');
+ box(0,208,480,1.5,'#91d9db');box(0,218,480,1,'#d0551b');box(0,222,480,1,'#445562');
+ for(let i=-78-((cam%78)+78)%78;i<480;i+=78){
+  line(i,228,i+39,270,'#18242b',4);line(i+78,228,i+39,270,'#18242b',4);
+  line(i,228,i+39,270,'#485356',.7)
  }
- c.restore();
- for(let [y,w,col] of [[10,20,'#060d10'],[12,10,'#1c282b'],[14,1,'#445562'],[10,1,'#d0551b'],[4,8,'#364549'],[3,5,'#0b191e'],[0,1.65,'#91d9db']]){
- c.save();c.translate(0,y);c.lineWidth=w;c.strokeStyle=col;c.stroke(path);c.restore()}
- for(let i=-64-((n%52)+52)%52;i<500;i+=52)line(i,ground(n+i)+4,i+16,ground(n+i+16)+4,'#e9d8ab',1.3)
+ for(let i=-52-((cam%52)+52)%52;i<480;i+=52)box(i,212,16,1.5,'#e9d8ab')
 }
 function spark(X,Y,q){
  c.save();c.translate(X,Y);c.rotate(Math.PI/4);c.shadowColor='#ff8f12';c.shadowBlur=9;box(-5,-5,10,10,'#ffae34');box(-4,-4,8,8,'#37210c');box(-2,-2,4,4,'#fff59f');c.restore()
@@ -229,7 +267,7 @@ function intro(){
  rain(0,t)
 }
 function world(){
- let cam=x-94;sky(cam,time);
+ let cam=x-lane;sky(cam,time);
  for(let n of [0,3600,7200,finish]){
  let X=n-cam,Y=ground(n);if(X< -40||X>510)continue;
  box(X,Y-110,4,110,purple);box(X-1,Y-109,2,106,white);
@@ -240,17 +278,19 @@ function world(){
  for(let w of walls){let X=w.x-cam,Y=ground(w.x);if(X< -25||X>500||w.used)continue;
  box(X-10,Y-4,20,5,purple);box(X-8,Y-20,16,17,purple);box(X-6,Y-18,12,14,'#ff354f');box(X-6,Y-16,12,3,white);box(X-6,Y-9,12,3,white);box(X-3,Y-24,6,4,yellow)}
  for(let k of items)if(!k.used&&k.x>cam-9&&k.x<cam+490)spark(k.x-cam,k.y+sin(time*5+k.x)*1.5,time*5+k.x);
- let rx=min(finish,time*240),ry=ground(rx),dist=min(...walls.map(w=>Math.abs(rx-w.x)));
- if(rx-cam>-25&&rx-cam<505)drone(rx-cam,ry-6-max(0,1-(dist/80)**2)*52);
+ pursuit(cam,time,gap);
  for(let p of particles)box(p.x-cam,p.y,2,2,p.color);
- let above=ground(x)-y;oval(94,ground(x)+2,17,2,'#25154188');
- if(hurt>0)c.globalAlpha=1-.3*hurt/.57;racer(94,y,Math.atan(slope(x))*(1-min(1,above/26))+vy*.00045*min(1,above/26),above);c.globalAlpha=1;
+ oval(lane,210,24,2,'#06090daa');
+ vehicle(lane,y-5,56,0,burst>0);
  if(burst>0)for(let i=0;i<13;i++)box(480-(time*730+i*73)%540,48+(i*53)%194,28,1,'#76f6fa66');
  rain(cam,time);box(0,0,480,34,'#060e10ea');txt(time.toFixed(2)+'s',12,22,15);spark(96,17,t);txt(String(sparks).padStart(2,'0'),107,22,13,yellow);
- box(151,15,162,4,'#36565a');box(151,15,162*x/finish,4,mint);box(149+162*rx/finish,9,5,7,'#47eaff');box(148+162*x/finish,17,7,7,'#ff8831');
- txt(x>=rx?'1st':'2nd',327,22,14,white);txt(burst?'»»»':'BOOST',376,21,10,burst?white:mint);
+ box(151,15,162,4,'#36565a');box(151,15,162*x/finish,4,mint);box(148+162*x/finish,14,6,6,'#ff8831');
+ txt(Math.ceil(max(0,target-time))+'s',329,22,13,white);txt(burst?'»»»':'BOOST',376,21,10,burst?white:mint);
  for(let i=0;i<3;i++){box(411+i*20,11,17,12,'#2a393d');box(411+i*20,11,17*min(1,max(0,power-i)),12,mint)}
- if(mode==='run'&&time>1.5&&Math.abs(rx-x)>315&&flashTime<=0){let lead=x-rx;txt(lead>0?'AHEAD':'BEHIND',240,48,10,purple,'center');txt(lead>0?'AHEAD':'BEHIND',240,47,10,white,'center')}
+ const warning=contact>0||gap<28;
+ box(9,42,97,22,'#051014dc');txt('VEX',15,56,9,warning?'#ff754b':white);
+ box(37,51,61,4,'#38454b');box(37,51,61*gap/100,4,warning?'#ff5837':mint);
+ if(gap<28)txt('CLOSE',58,75,9,'#ffb98c','center');
  if(mode==='count'||flashTime>0){let s=mode==='count'?Math.ceil(clock/.6):flash;let size=mode==='count'?48:16;txt(s,241,98,size,purple,'center');txt(s,240,96,size,yellow,'center')}
 }
 $('#start').onclick=reset;$('#pause').onclick=pause;$('#quick').onclick=pause;
@@ -298,15 +338,15 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>release(e.code));
 addEventListener('blur',releaseAll);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&['count','run'].includes(mode))pause()});
+document.addEventListener('visibilitychange',()=>{previous=performance.now();if(document.hidden&&['count','run'].includes(mode))pause()});
 let previous=0,acc=0;
-function frame(now){let elapsed=min(.08,(now-previous)/1000);previous=now;t+=elapsed;acc+=elapsed;while(acc>=dt){step();acc-=dt}
+function frame(now){let elapsed=previous?min(.04,max(0,(now-previous)/1000)):0;previous=now;t+=elapsed;acc+=elapsed;while(acc>=dt){step();acc-=dt}
  if(mode==='intro')intro();
  else if(mode==='run'){
   // Draw the fraction of a physics step left between display refreshes.
-  const sx=x,sy=y;
+  const sx=x,sy=y,st=time;time+=acc;
   x+=v*acc;y=ground(x)-max(0,lift-vy*acc);
-  world();x=sx;y=sy
+  world();x=sx;y=sy;time=st
  }else world();
  requestAnimationFrame(frame)}
 $('#start').disabled=true;screen();Promise.all([city.decode(),car.decode()]).then(()=>{$('#start').disabled=false;requestAnimationFrame(frame)}).catch(()=>{$('.best').textContent='Reload to reconnect';});
