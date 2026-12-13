@@ -96,7 +96,6 @@ function vehicle(X,Y,w,a,jet){
  c.save();c.translate(X,Y);c.rotate(a);
  let h=w*crop[3]/crop[2],r=w*.5;
  let beam=c.createLinearGradient(r*.8,0,r*2.1,0);beam.addColorStop(0,'#bbfbff99');beam.addColorStop(1,'#2bc1ff00');
- c.save();c.globalAlpha=max(0,1-retreat*1.8);
  poly(beam,r*.65,-h*.36,2.1*r,-h*.52,2.1*r,h*.18,r*.65,-h*.31);
  let exhaust=c.createLinearGradient(-r*2,0,-r*.8,0);exhaust.addColorStop(0,'#ff461300');exhaust.addColorStop(1,jet?'#8fffff':'#ff6421');
  for(let i=0;i<3;i++){let p=-h*(.25+i*.14);poly(exhaust,-r*.8,p,-r*(jet?3.5:1.6)-3*sin(t*33+i),p+1,-r*.8,p+h*.09)}
