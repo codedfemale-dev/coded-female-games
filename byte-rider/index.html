@@ -46,7 +46,7 @@ footer,footer a,#help{color:#bccdd0}#touch button:first-child{background:#10262d
 <button hidden id="quick" aria-label="Pause race">Ⅱ</button></div>
 <div id="touch"><button id="jump">↑ &nbsp; JUMP</button><button id="boost">» &nbsp; BOOST</button></div>
 <footer><div class="controls"><kbd>Space / ↑</kbd> Jump <kbd>→ / Shift</kbd> Boost <kbd>P</kbd> Pause <kbd>R</kbd> Restart</div><a href="https://codedfemale-dev.github.io/coded-female-games/">← Back to Arcade</a></footer>
-<div id="help">Outrun Vex in <b>45 seconds</b>. Your car drives itself. Jump red barriers with <b>Space or ↑</b>. Hit one and Vex closes in. Boost with <span>→</span> to widen the gap. On touchscreens, tap left to jump or right to boost.</div>
+<div id="help">Outrun Vex in <b>45 seconds</b>. Your car drives itself. Jump red barriers with <b>Space or ↑</b>. Hit one and Vex closes in. Boost with <span>→</span> to shake Vex. It catches up when you slow down. On touchscreens, tap left to jump or right to boost.</div>
 </main>
 <script>
 'use strict';
@@ -96,6 +96,7 @@ function vehicle(X,Y,w,a,jet){
  c.save();c.translate(X,Y);c.rotate(a);
  let h=w*crop[3]/crop[2],r=w*.5;
  let beam=c.createLinearGradient(r*.8,0,r*2.1,0);beam.addColorStop(0,'#bbfbff99');beam.addColorStop(1,'#2bc1ff00');
+ c.save();c.globalAlpha=max(0,1-retreat*1.8);
  poly(beam,r*.65,-h*.36,2.1*r,-h*.52,2.1*r,h*.18,r*.65,-h*.31);
  let exhaust=c.createLinearGradient(-r*2,0,-r*.8,0);exhaust.addColorStop(0,'#ff461300');exhaust.addColorStop(1,jet?'#8fffff':'#ff6421');
  for(let i=0;i<3;i++){let p=-h*(.25+i*.14);poly(exhaust,-r*.8,p,-r*(jet?3.5:1.6)-3*sin(t*33+i),p+1,-r*.8,p+h*.09)}
@@ -130,12 +131,19 @@ function makeHunter(){
  return body
 }
 const hunter=makeHunter(),lane=151;
+function vexX(){
+ const ease=retreat*retreat*(3-2*retreat);
+ return lane-57-gap*.68-155*ease
+}
 function pursuit(cam,now,gap){
- let X=lane-57-gap*.68,Y=ground(cam+X)-49+sin(now*2.6)*2.5;
+ const X=vexX();
+ if(X<=-42)return;
+ let Y=ground(cam+X)-49+sin(now*2.6)*2.5;
  let ax=X+18,ay=Y+9,bx=lane-10+sin(now*3)*9;
  let beam=c.createLinearGradient(ax,ay,bx,208);
  beam.addColorStop(0,'#ff45159c');beam.addColorStop(1,gap<25?'#ff421a50':'#ff421a0a');
- poly(beam,ax,ay,ax+6,ay,bx+17,208,bx-18,208);
+ c.save();c.globalAlpha=max(0,1-retreat*1.8);
+ poly(beam,ax,ay,ax+6,ay,bx+17,208,bx-18,208);c.restore();
  c.save();c.translate(X,Y);c.rotate(.035*sin(now*2.6));
  const plume=c.createLinearGradient(-57,0,-27,0);
  plume.addColorStop(0,'#ff360000');plume.addColorStop(1,'#ff6f34');
@@ -143,7 +151,7 @@ function pursuit(cam,now,gap){
  c.drawImage(hunter,-39,-19,80,112/3);c.restore();
 }
 const finish=10800, target=45,dt=1/120,ground=()=>208,slope=()=>0;
-let gap=82,contact=0;
+let gap=82,contact=0,retreat=0,breakaway=0;
 let mode='intro',time=0,t=0,x=0,y=0,v=0,vy=0,power=0,sparks=0,burst=0,hurt=0,jumps=0,pads=[],items=[],walls=[],particles=[],best=0,clock=0,queue=0,flash='',flashTime=0,ctx,sound=false;
 try{best=+localStorage.byteRiderNightBest||0}catch{}
 function tone(n,d=.12,delay=0,type='triangle'){
@@ -159,7 +167,7 @@ function releaseAll(){
  queue=boostTap=0
 }
 function reset(){
- releaseAll();lift=padTime=contact=0;gap=82;acc=0;
+ releaseAll();lift=padTime=contact=retreat=breakaway=0;gap=82;acc=0;
  if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
  x=v=vy=time=sparks=burst=hurt=jumps=queue=flashTime=0;power=2;y=ground(0);clock=1.8;particles=[];items=[];walls=[];pads=[];
  for(let i=0;i<16;i++){
@@ -220,8 +228,13 @@ function step(){
  const response=powered?10:padTime>0?6:5;
  v+=(targetSpeed-v)*(1-Math.exp(-response*dt));
  // Hits cost distance to the hunter instead of jolting the camera.
- contact=max(0,contact-dt);
- gap=min(100,max(0,gap+dt*((powered?21:padTime>0?5:-.7)-(contact>0?32:0))));
+ // Even the last fraction of a cell gives one complete escape.
+ if(powered&&retreat===0)breakaway=.36;
+ breakaway=max(0,breakaway-dt);
+ if(powered||breakaway>0)retreat=min(1,retreat+dt/.24);
+ else if(v<=pace+25)retreat=max(0,retreat-dt/.78);
+ contact=powered?0:max(0,contact-dt);
+ gap=min(100,max(retreat>0?Math.min(1,gap):0,gap+dt*((powered?21:padTime>0?5:-.7)-(contact>0?32:0))));
  x+=v*dt;let floor=ground(x);
  if(vy!==0||lift>0){
   vy+=(held.jump.size&&vy<0?1370:1770)*dt;
@@ -236,7 +249,7 @@ function step(){
   if(lift>=14||vy<0){w.used=true;continue}
   // Grace until the centre crosses the marker.
   if(x<w.x)continue;
-  w.used=true;contact=.66;hurt=.35;tone(95,.22,0,'sawtooth');bits(x,y-6,'#ff8860',14);notify('VEX CLOSING')
+  w.used=true;contact=.66;hurt=.35;tone(95,.22,0,'sawtooth');bits(x,y-6,'#ff8860',14);notify(vexX()<=-42?'BARRIER HIT':'VEX CLOSING')
  }
  for(let k of items)if(!k.used&&Math.abs(x-k.x)<15&&Math.abs(y-12-k.y)<22){k.used=true;sparks++;power=min(3,power+.125);tone([659,784,988,1175][sparks%4]);bits(k.x,k.y,yellow,5)}
  if(burst>0)bits(x-10,y-6,rand()>.5?mint:white,1);
@@ -287,10 +300,11 @@ function world(){
  box(151,15,162,4,'#36565a');box(151,15,162*x/finish,4,mint);box(148+162*x/finish,14,6,6,'#ff8831');
  txt(Math.ceil(max(0,target-time))+'s',329,22,13,white);txt(burst?'»»»':'BOOST',376,21,10,burst?white:mint);
  for(let i=0;i<3;i++){box(411+i*20,11,17,12,'#2a393d');box(411+i*20,11,17*min(1,max(0,power-i)),12,mint)}
- const warning=contact>0||gap<28;
+ const clear=vexX()<=-42,warning=!clear&&(contact>0||gap<28);
  box(9,42,97,22,'#051014dc');txt('VEX',15,56,9,warning?'#ff754b':white);
  box(37,51,61,4,'#38454b');box(37,51,61*gap/100,4,warning?'#ff5837':mint);
- if(gap<28)txt('CLOSE',58,75,9,'#ffb98c','center');
+ if(clear)txt('CLEAR',58,75,9,mint,'center');
+ else if(gap<28)txt('CLOSE',58,75,9,'#ffb98c','center');
  if(mode==='count'||flashTime>0){let s=mode==='count'?Math.ceil(clock/.6):flash;let size=mode==='count'?48:16;txt(s,241,98,size,purple,'center');txt(s,240,96,size,yellow,'center')}
 }
 $('#start').onclick=reset;$('#pause').onclick=pause;$('#quick').onclick=pause;
